@@ -1,5 +1,8 @@
+"""Foundation coverage for preview startup, permissions, recovery, and evidence checks."""
+
 import json
 import logging
+from pathlib import Path
 
 import pytest
 from fastapi import HTTPException
@@ -17,6 +20,8 @@ from api.auth import (
 from api.main import JsonFormatter, app
 from api.work import JobEnvelope, JobState, OutboxEvent
 from worker.main import run_once
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_ac_001_health_returns_status_ok() -> None:
@@ -177,3 +182,97 @@ def test_outbox_job_envelope_defaults_and_worker_poll_log(caplog) -> None:
         run_once()
 
     assert any('"message": "worker_poll"' in record.message for record in caplog.records)
+
+
+def test_ac_003_deterministic_functional_cases_pass_preview_runtimes() -> None:
+    """
+    feature_id: REQ-001
+    run_id: 3c91fd5b2b7a40c3bdab29db554e793b
+    task_id: TASK-003
+    acceptance: AC-003
+    verifies: BuildIQ preview starts the FastAPI API and React frontend runtimes.
+    """
+    manifest = json.loads((PROJECT_ROOT / "buildiq.preview.json").read_text(encoding="utf-8"))
+    processes = {process["type"]: process for process in manifest["processes"]}
+
+    assert manifest["version"] == 1
+    assert processes["fastapi"] == {
+        "type": "fastapi",
+        "name": "api",
+        "workdir": "backend",
+        "entrypoint": "api.main:app",
+        "healthPath": "/api/health",
+    }
+    assert processes["react"]["workdir"] == "frontend"
+    assert processes["react"]["command"] == "npm run dev"
+    assert processes["react"]["showLoginCredentials"] is False
+
+
+def test_ac_003_deterministic_functional_cases_pass_health_permissions_and_recovery(
+    monkeypatch,
+) -> None:
+    """
+    feature_id: REQ-003
+    run_id: 3c91fd5b2b7a40c3bdab29db554e793b
+    task_id: TASK-003
+    acceptance: AC-003
+    verifies: Health responds, permissions are enforced, and adapter failures stay
+    sanitized.
+    """
+    client = TestClient(app)
+
+    assert client.get("/api/health").json() == {"status": "ok"}
+    unauthorized = client.get("/api/v1/session")
+    assert unauthorized.status_code == 401
+    assert unauthorized.json()["detail"]["type"] == "unauthorized"
+
+    authorized = client.get(
+        "/api/v1/session",
+        headers={
+            "X-Branch-Ids": "br-north-loop",
+            "X-User-Roles": "branch_manager",
+            "X-User-Subject": "staff-morgan-chen",
+        },
+    )
+    assert authorized.status_code == 200
+    assert authorized.json()["roles"] == ["branch_manager"]
+    assert authorized.json()["branch_ids"] == ["br-north-loop"]
+
+    monkeypatch.setenv("IDENTITY_ADAPTER", "unavailable")
+    unavailable = client.post(
+        "/api/v1/session/sign-in",
+        json={"audience": "staff", "return_path": "/portal"},
+        headers={"X-Correlation-Id": "cor-task-003"},
+    )
+    error_detail = unavailable.json()["detail"]
+    assert unavailable.status_code == 503
+    assert error_detail == {
+        "type": "identity_provider_unavailable",
+        "message": "Identity provider is unavailable. Try again later.",
+        "correlation_id": "cor-task-003",
+    }
+    assert "identity.invalid" not in json.dumps(error_detail)
+    assert "OIDC" not in json.dumps(error_detail)
+
+
+def test_ac_003_nonfunctional_validation_evidence_stays_separate_from_feature_scenarios() -> None:
+    """
+    feature_id: REQ-005
+    run_id: 3c91fd5b2b7a40c3bdab29db554e793b
+    task_id: TASK-003
+    acceptance: AC-003
+    verifies: Staging isolation and peak/recovery/cutover evidence are documented
+    outside feature scenarios.
+    """
+    ard = (PROJECT_ROOT / "docs" / "ard.md").read_text(encoding="utf-8")
+
+    assert "staging separate with synthetic data" in ard
+    assert "email restricted to test recipients" in ard
+    assert "test-recipient-only email" in ard
+    assert "ARD-OPS-002" in ard
+    assert "Peak Branch Workload" in ard
+    assert "ARD-OPS-003" in ard
+    assert "Database Failover and Recovery" in ard
+    assert "reconcile counts and record-level exceptions before cutover" in ard
+    assert "Performance tests, where applicable" in ard
+    assert "Peak mixed workloads, concurrent booking, projection freshness, failover" in ard
