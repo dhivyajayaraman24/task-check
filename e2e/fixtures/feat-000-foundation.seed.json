@@ -1,0 +1,403 @@
+{
+  "feature": {
+    "id": "FEAT-000",
+    "name": "Project and UI Foundation",
+    "fixed_now": "2026-12-28T00:00:00Z"
+  },
+  "api": {
+    "health": {
+      "id": "api-health-ok",
+      "method": "GET",
+      "path": "/api/health",
+      "expected_response": {
+        "status": "ok"
+      }
+    },
+    "account_routes": [
+      {
+        "id": "same-origin-sign-in",
+        "method": "GET",
+        "path": "/api/v1/auth/sign-in",
+        "description": "Account entry navigates through the backend sign-in redirect."
+      },
+      {
+        "id": "current-account",
+        "method": "GET",
+        "path": "/api/v1/me",
+        "description": "Linked identities load their active member or staff context."
+      }
+    ]
+  },
+  "surfaces": [
+    {
+      "id": "surface-management-portal",
+      "name": "Management portal",
+      "route": "/portal/memberships",
+      "approved_navigation": [
+        "Memberships",
+        "Plans",
+        "Class sessions",
+        "Attendance",
+        "Migration review"
+      ]
+    },
+    {
+      "id": "surface-member-app",
+      "name": "Member app",
+      "route": "/member/membership",
+      "approved_navigation": [
+        "Membership",
+        "Classes",
+        "Check-in QR"
+      ]
+    },
+    {
+      "id": "surface-front-desk",
+      "name": "Front desk",
+      "route": "/desk/scan-qr",
+      "approved_navigation": [
+        "Scan QR",
+        "Member lookup"
+      ]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "dialog-edit-plan",
+      "surface_id": "surface-management-portal",
+      "title": "Edit plan",
+      "open_action": "Edit plan",
+      "close_actions": [
+        "Close dialog",
+        "Cancel"
+      ]
+    },
+    {
+      "id": "dialog-edit-membership",
+      "surface_id": "surface-management-portal",
+      "title": "Edit membership",
+      "open_action": "Edit membership",
+      "close_actions": [
+        "Close dialog",
+        "Cancel"
+      ]
+    },
+    {
+      "id": "dialog-publish-class",
+      "surface_id": "surface-management-portal",
+      "title": "Publish class session",
+      "open_action": "Publish class session",
+      "close_actions": [
+        "Close dialog",
+        "Cancel"
+      ]
+    },
+    {
+      "id": "dialog-edit-capacity",
+      "surface_id": "surface-management-portal",
+      "title": "Edit capacity",
+      "open_action": "Edit capacity",
+      "close_actions": [
+        "Close dialog",
+        "Cancel"
+      ]
+    },
+    {
+      "id": "dialog-hosted-checkout",
+      "surface_id": "surface-member-app",
+      "title": "Hosted checkout",
+      "open_action": "Renew membership",
+      "close_actions": [
+        "Close dialog",
+        "Leave checkout"
+      ]
+    },
+    {
+      "id": "dialog-cancel-booking",
+      "surface_id": "surface-member-app",
+      "title": "Cancel booking",
+      "open_action": "Cancel booking",
+      "close_actions": [
+        "Close dialog",
+        "Keep booking"
+      ]
+    }
+  ],
+  "display_format_examples": [
+    {
+      "id": "format-date-current-term",
+      "kind": "date",
+      "input": "2026-01-04",
+      "expected": "Jan 4, 2026"
+    },
+    {
+      "id": "format-date-renewal-term",
+      "kind": "date",
+      "input": "2027-01-04",
+      "expected": "Jan 4, 2027"
+    },
+    {
+      "id": "format-class-start",
+      "kind": "dateTime",
+      "input": 1799055000000,
+      "expected": "Jan 4, 2027, 9:30 AM UTC"
+    },
+    {
+      "id": "format-billing-period",
+      "kind": "period",
+      "input": [
+        2027,
+        1
+      ],
+      "expected": "Q1 2027"
+    }
+  ],
+  "identities": [
+    {
+      "id": "identity-member-linked",
+      "subject": "identity/member/avery-stone",
+      "mfa_verified": false
+    },
+    {
+      "id": "identity-front-desk-linked",
+      "subject": "identity/staff/front-desk/morgan-reed",
+      "mfa_verified": true
+    },
+    {
+      "id": "identity-branch-manager-linked",
+      "subject": "identity/staff/branch-manager/rowan-patel",
+      "mfa_verified": true
+    },
+    {
+      "id": "identity-central-management-linked",
+      "subject": "identity/staff/central-management/casey-nguyen",
+      "mfa_verified": true
+    },
+    {
+      "id": "identity-expired-invitation",
+      "subject": "identity/member/expired-invitation",
+      "mfa_verified": false
+    }
+  ],
+  "application_accounts": [
+    {
+      "id": "acct-member-avery-stone",
+      "identity_subject": "identity/member/avery-stone",
+      "account_type": "member",
+      "status": "active",
+      "created_at": "2026-12-20T10:00:00Z",
+      "updated_at": "2026-12-21T10:00:00Z"
+    },
+    {
+      "id": "acct-staff-morgan-reed",
+      "identity_subject": "identity/staff/front-desk/morgan-reed",
+      "account_type": "staff",
+      "status": "active",
+      "created_at": "2026-12-20T10:05:00Z",
+      "updated_at": "2026-12-21T10:05:00Z"
+    },
+    {
+      "id": "acct-staff-rowan-patel",
+      "identity_subject": "identity/staff/branch-manager/rowan-patel",
+      "account_type": "staff",
+      "status": "active",
+      "created_at": "2026-12-20T10:10:00Z",
+      "updated_at": "2026-12-21T10:10:00Z"
+    },
+    {
+      "id": "acct-staff-casey-nguyen",
+      "identity_subject": "identity/staff/central-management/casey-nguyen",
+      "account_type": "staff",
+      "status": "active",
+      "created_at": "2026-12-20T10:15:00Z",
+      "updated_at": "2026-12-21T10:15:00Z"
+    },
+    {
+      "id": "acct-member-expired-invitation",
+      "identity_subject": null,
+      "account_type": "member",
+      "status": "inactive",
+      "created_at": "2026-11-01T09:00:00Z",
+      "updated_at": "2026-11-01T09:00:00Z"
+    }
+  ],
+  "member_profiles": [
+    {
+      "id": "member-profile-avery-stone",
+      "account_id": "acct-member-avery-stone",
+      "member_id": "member-avery-stone",
+      "display_name": "Avery Stone",
+      "home_branch_id": "branch-harbor"
+    },
+    {
+      "id": "member-profile-expired-invitation",
+      "account_id": "acct-member-expired-invitation",
+      "member_id": "member-expired-invitation",
+      "display_name": "Riley Brooks",
+      "home_branch_id": "branch-riverside"
+    }
+  ],
+  "staff_profiles": [
+    {
+      "id": "staff-profile-morgan-reed",
+      "account_id": "acct-staff-morgan-reed",
+      "staff_id": "staff-morgan-reed",
+      "display_name": "Morgan Reed",
+      "role": "front_desk",
+      "mfa_verified": true
+    },
+    {
+      "id": "staff-profile-rowan-patel",
+      "account_id": "acct-staff-rowan-patel",
+      "staff_id": "staff-rowan-patel",
+      "display_name": "Rowan Patel",
+      "role": "branch_manager",
+      "mfa_verified": true
+    },
+    {
+      "id": "staff-profile-casey-nguyen",
+      "account_id": "acct-staff-casey-nguyen",
+      "staff_id": "staff-casey-nguyen",
+      "display_name": "Casey Nguyen",
+      "role": "central_management",
+      "mfa_verified": true
+    }
+  ],
+  "staff_branch_assignments": [
+    {
+      "id": "staff-branch-morgan-harbor",
+      "account_id": "acct-staff-morgan-reed",
+      "branch_id": "branch-harbor"
+    },
+    {
+      "id": "staff-branch-rowan-riverside",
+      "account_id": "acct-staff-rowan-patel",
+      "branch_id": "branch-riverside"
+    },
+    {
+      "id": "staff-branch-casey-harbor",
+      "account_id": "acct-staff-casey-nguyen",
+      "branch_id": "branch-harbor"
+    },
+    {
+      "id": "staff-branch-casey-riverside",
+      "account_id": "acct-staff-casey-nguyen",
+      "branch_id": "branch-riverside"
+    }
+  ],
+  "account_invitations": [
+    {
+      "id": "invitation-member-accepted",
+      "token_hash": "0e34e4e33bb8d7857ad2f26df780c47706abb7e5fb7c1d3b725f7e7b57045527",
+      "intended_account_type": "member",
+      "intended_account_id": "acct-member-avery-stone",
+      "verified_contact_hash": "d80bcbba323f3b66e24276cf3edcd4bb9e27f9e5476ea24d5312335457b8159b",
+      "status": "accepted",
+      "expires_at": "2027-01-15T23:59:59Z",
+      "accepted_at": "2026-12-21T10:30:00Z",
+      "created_at": "2026-12-20T10:20:00Z"
+    },
+    {
+      "id": "invitation-front-desk-accepted",
+      "token_hash": "40302ca1972d31f5fa13811ea59127540bc8110ae7175ea379eff5d9fde761d9",
+      "intended_account_type": "staff",
+      "intended_account_id": "acct-staff-morgan-reed",
+      "verified_contact_hash": "ec0cd46d4f0fc30f52c70399697597ade2d9d497d0bd6eb5f2b501670cb82710",
+      "status": "accepted",
+      "expires_at": "2027-01-15T23:59:59Z",
+      "accepted_at": "2026-12-21T10:35:00Z",
+      "created_at": "2026-12-20T10:25:00Z"
+    },
+    {
+      "id": "invitation-branch-manager-accepted",
+      "token_hash": "ee3483486e579607ab785c3a55cbda03bb1892b6266f871bc0716fa811f88d7c",
+      "intended_account_type": "staff",
+      "intended_account_id": "acct-staff-rowan-patel",
+      "verified_contact_hash": "215d761a7e683141a039fa786ba5a831912cc13895a43126b48a6860ca1889d4",
+      "status": "accepted",
+      "expires_at": "2027-01-15T23:59:59Z",
+      "accepted_at": "2026-12-21T10:40:00Z",
+      "created_at": "2026-12-20T10:30:00Z"
+    },
+    {
+      "id": "invitation-central-management-accepted",
+      "token_hash": "57ac34c438ea488b969cde66d75d0f37275b8d81e8599c240387952e1190fa25",
+      "intended_account_type": "staff",
+      "intended_account_id": "acct-staff-casey-nguyen",
+      "verified_contact_hash": "08eacfb167389e839a276cf6925ed4b602658565eaa9e0c8d0674a73de763665",
+      "status": "accepted",
+      "expires_at": "2027-01-15T23:59:59Z",
+      "accepted_at": "2026-12-21T10:45:00Z",
+      "created_at": "2026-12-20T10:35:00Z"
+    },
+    {
+      "id": "invitation-member-expired",
+      "token_hash": "a874f996e4c74effb8ebdaf98f8ebf7463cb7797ca3b85e070fc5fa7d10ee80f",
+      "intended_account_type": "member",
+      "intended_account_id": "acct-member-expired-invitation",
+      "verified_contact_hash": "c816b443c99a5e50bbcb550fd2747faf9a5d86fa2adebff586afbaad91c484e5",
+      "status": "expired",
+      "expires_at": "2026-11-15T23:59:59Z",
+      "accepted_at": null,
+      "created_at": "2026-11-01T09:05:00Z"
+    }
+  ],
+  "scenarios": {
+    "FAC-001": {
+      "description": "Preview shell opens and the API health endpoint returns healthy status.",
+      "fixture_ids": [
+        "surface-management-portal",
+        "api-health-ok"
+      ]
+    },
+    "FAC-002": {
+      "description": "Approved navigation, shared dialog close controls, and exact display formats are available.",
+      "fixture_ids": [
+        "surface-management-portal",
+        "surface-member-app",
+        "surface-front-desk",
+        "dialog-edit-plan",
+        "dialog-edit-membership",
+        "dialog-publish-class",
+        "dialog-edit-capacity",
+        "dialog-hosted-checkout",
+        "dialog-cancel-booking",
+        "format-date-current-term",
+        "format-date-renewal-term",
+        "format-class-start",
+        "format-billing-period"
+      ]
+    },
+    "FAC-003": {
+      "description": "Same-origin sign-in links invited accounts to member and staff contexts while expired invitations remain inactive.",
+      "fixture_ids": [
+        "same-origin-sign-in",
+        "current-account",
+        "identity-member-linked",
+        "identity-front-desk-linked",
+        "identity-branch-manager-linked",
+        "identity-central-management-linked",
+        "identity-expired-invitation",
+        "acct-member-avery-stone",
+        "acct-staff-morgan-reed",
+        "acct-staff-rowan-patel",
+        "acct-staff-casey-nguyen",
+        "acct-member-expired-invitation",
+        "member-profile-avery-stone",
+        "member-profile-expired-invitation",
+        "staff-profile-morgan-reed",
+        "staff-profile-rowan-patel",
+        "staff-profile-casey-nguyen",
+        "staff-branch-morgan-harbor",
+        "staff-branch-rowan-riverside",
+        "staff-branch-casey-harbor",
+        "staff-branch-casey-riverside",
+        "invitation-member-accepted",
+        "invitation-front-desk-accepted",
+        "invitation-branch-manager-accepted",
+        "invitation-central-management-accepted",
+        "invitation-member-expired"
+      ]
+    }
+  }
+}
