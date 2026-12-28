@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<!-- Prototype assumptions: Harbor and Riverside are sample branches. Harbor represents the pilot and local staff assignment. Central Management owns shared plan configuration pending OQ-007. Dates, provider outcomes and rehearsal records are fixtures; no renewal, reminder, migration or downtime policy is implied. -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Management Platform</title>
+<style>
+:root {
+  color-scheme: light;
+  --color-bg:light-dark(#f6f8f8,#121a1b); --color-surface:light-dark(#fff,#1b2526);
+  --color-text:light-dark(#172f30,#ecf5f4); --color-muted:light-dark(#4d6364,#afc3c3);
+  --color-divider:light-dark(#d5e0df,#3a4b4d); --color-control:light-dark(#778d8d,#7f9595);
+  --color-accent-100:light-dark(#e6f5f2,#193331); --color-accent-200:light-dark(#c9eae4,#23403c); --color-accent-300:light-dark(#a5d9cf,#29524b); --color-accent-400:light-dark(#76c1b3,#34655d); --color-accent-500:light-dark(#408f81,#4a867b); --color-accent-600:light-dark(#287468,#6cab9f); --color-accent-700:light-dark(#12645a,#90d4c6); --color-accent-800:light-dark(#104b45,#b4e5db); --color-accent-900:light-dark(#113b39,#d8f3ee);
+  --color-success-100:light-dark(#e8f5eb,#1c3226); --color-success-200:light-dark(#ccebd5,#254135); --color-success-300:light-dark(#a8dbb9,#2d5140); --color-success-400:light-dark(#7abf95,#3b674e); --color-success-500:light-dark(#509c72,#528664); --color-success-600:light-dark(#33794f,#73ab87); --color-success-700:light-dark(#22633e,#a2d5b2); --color-success-800:light-dark(#184b2e,#bce6ca); --color-success-900:light-dark(#173b26,#dcf3e4);
+  --color-error-100:light-dark(#fcecee,#38252a); --color-error-200:light-dark(#f9d9df,#472b33); --color-error-300:light-dark(#f4b9c3,#583740); --color-error-400:light-dark(#e891a2,#704452); --color-error-500:light-dark(#c7687e,#925d6d); --color-error-600:light-dark(#a6465e,#bb7c8d); --color-error-700:light-dark(#922f47,#ffb4c2); --color-error-800:light-dark(#702537,#ffcbd4); --color-error-900:light-dark(#54202d,#ffe4e9);
+  --color-warning-100:light-dark(#f7f1de,#34301f); --color-warning-200:light-dark(#eee4be,#433b23); --color-warning-300:light-dark(#dbcb92,#54492a); --color-warning-400:light-dark(#c3ae68,#695b32); --color-warning-500:light-dark(#a18b49,#8b7947); --color-warning-600:light-dark(#816b2d,#b0a06b); --color-warning-700:light-dark(#69561d,#e0cc90); --color-warning-800:light-dark(#504013,#eee0ae); --color-warning-900:light-dark(#3b3218,#f9efd1);
+  --color-info-100:light-dark(#eaf2fb,#203041); --color-info-200:light-dark(#d5e6f9,#273c51); --color-info-300:light-dark(#b5d3f1,#304b66); --color-info-400:light-dark(#86b7e4,#3d6081); --color-info-500:light-dark(#5d95c7,#547fa8); --color-info-600:light-dark(#386f9e,#76a2ca); --color-info-700:light-dark(#265981,#abd2f4); --color-info-800:light-dark(#214665,#c4e0f8); --color-info-900:light-dark(#1d374e,#e4f1fd);
+  --color-accent:var(--color-accent-700); --color-success:var(--color-success-700); --color-error:var(--color-error-700); --color-warning:var(--color-warning-700); --color-info:var(--color-info-700);
+  --color-feature:light-dark(#123e3e,#204543); --color-feature-text:light-dark(#f1fcfa,#f1fcfa); --color-feature-muted:light-dark(#bfe3df,#c6e8e2); --color-feature-line:light-dark(#427570,#508078);
+  --color-qr-paper:#fff; --color-qr-ink:#172f30; --color-shadow:light-dark(#203939,#080d0d); --color-scrim:color-mix(in srgb,var(--color-shadow) 58%,transparent);
+  --font-heading:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-body:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-code:ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-heading-weight:600; --font-regular:400;
+  --type-hero:42px; --type-section:32px; --type-subsection:25px; --type-minor:20px; --type-card:17px; --type-small-title:16px; --type-body:15px; --type-control:14px; --type-small:13px; --type-label:12px; --type-caption:11px; --type-kicker:10px;
+  --space-1:4.6px; --space-2:9.2px; --space-3:13.8px; --space-4:18.4px; --space-6:27.6px; --space-8:36.8px;
+  --margin-sm:16px; --margin-md:24px; --margin-lg:32px; --gutter-sm:16px; --gutter:24px;
+  --radius-sm:2px; --radius-md:4px; --radius-lg:7px; --line:1px; --focus:2px;
+  --shadow-sm:0 1px 2px color-mix(in srgb,var(--color-shadow) 14%,transparent); --shadow-md:0 3px 10px color-mix(in srgb,var(--color-shadow) 16%,transparent); --shadow-lg:0 12px 32px color-mix(in srgb,var(--color-shadow) 22%,transparent);
+  --content:1200px; --reading:720px; --rail:226px; --topbar:69px; --target:44px; --control:36px; --icon:18px; --icon-lg:28px; --dialog:484px; --qr-size:228px;
+}
+*,*::before,*::after {box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--type-body)/1.55 var(--font-body)}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-heading);font-weight:var(--font-heading-weight);line-height:1.12;letter-spacing:-.015em;margin:0 0 var(--space-2)}
+h1{font-size:var(--type-hero);font-weight:var(--font-regular)} h2{font-size:var(--type-section)} h3{font-size:var(--type-subsection)} h4{font-size:var(--type-minor)} h5{font-size:var(--type-small-title)} h6{font-size:var(--type-small);letter-spacing:.08em;text-transform:uppercase}
+p{margin:0 0 var(--space-3)} small{font-size:var(--type-small)} a{color:var(--color-accent);text-underline-offset:var(--space-1)}
+:focus-visible{outline:var(--focus) solid var(--color-accent);outline-offset:var(--focus)}
+[hidden]{display:none!important} .muted{color:var(--color-muted)} .mono{font-family:var(--font-code);overflow-wrap:anywhere} .tabular{font-variant-numeric:tabular-nums} .no-margin{margin:0}
+.icon{width:var(--icon);height:var(--icon);flex:none;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);cursor:pointer;text-decoration:none;font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:var(--type-control);line-height:1.2;color:var(--color-text);background:transparent;border:var(--line) solid transparent;padding:var(--space-2) calc(var(--space-3) * 1.2);border-radius:var(--radius-md);min-height:var(--control);text-align:center}
+.btn:disabled{opacity:.55;cursor:not-allowed}.btn-primary{color:var(--color-accent);border-color:var(--color-accent)}.btn-primary:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent)}.btn-primary:active{background:color-mix(in srgb,var(--color-accent) 22%,transparent)}
+.btn-secondary{border-color:var(--color-control)}.btn-secondary:hover{background:color-mix(in srgb,var(--color-text) 7%,transparent)}.btn-secondary:active{background:color-mix(in srgb,var(--color-text) 14%,transparent)}
+.btn-ghost{color:var(--color-accent);padding-inline:var(--space-1)}.btn-ghost:hover{background:color-mix(in srgb,var(--color-accent) 10%,transparent)}.btn-ghost:active{background:color-mix(in srgb,var(--color-accent) 18%,transparent)}
+.btn-icon{width:var(--control);height:var(--control);padding:0}.btn-block{width:100%;margin-top:var(--space-2)} .actions .btn,.card > .btn,.field .input{min-height:var(--target)}
+.field > label,.field > .label{display:block;font-size:var(--type-label);font-weight:var(--font-heading-weight);margin-bottom:var(--space-1);color:var(--color-muted)}
+.input{width:100%;min-height:var(--control);padding:var(--space-1) var(--space-2);font:inherit;font-size:var(--type-control);color:var(--color-text);caret-color:var(--color-accent);background:var(--color-surface);border:var(--line) solid var(--color-control);border-radius:var(--radius-md)}
+.input:hover{border-color:var(--color-accent)} .input:focus-visible{outline-offset:0}.input[aria-invalid=true]{border-color:var(--color-error)}.field-error{font-size:var(--type-small);color:var(--color-error);margin:var(--space-1) 0 0}
+fieldset{border:0;margin:0;padding:0;min-width:0} legend{padding:0;margin-bottom:var(--space-1);color:var(--color-muted);font-size:var(--type-label);font-weight:var(--font-heading-weight)}
+.check{display:flex;align-items:center;gap:var(--space-2);min-height:var(--control)} .check input{margin:0;accent-color:var(--color-accent)}
+.card{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-md);background:transparent;border:var(--line) solid var(--color-divider);min-width:0}
+.card-kicker{font-size:var(--type-kicker);font-weight:var(--font-heading-weight);letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent);margin:0}
+.card-title{font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:var(--type-card);line-height:1.2;margin:0}.card-body{margin:0;font-size:var(--type-small);color:var(--color-muted);flex:1}.card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1);font-size:var(--type-caption);color:var(--color-muted)}
+.tag{display:inline-flex;align-items:center;gap:var(--space-1);width:fit-content;font-size:var(--type-caption);letter-spacing:.02em;font-weight:var(--font-heading-weight);padding:calc(var(--space-1) * .65) var(--space-2);border-radius:var(--radius-sm)}
+.tag-neutral{background:var(--color-bg);color:var(--color-muted);border:var(--line) solid var(--color-divider)}.tag-accent{background:var(--color-accent-100);color:var(--color-accent)}.tag-success{background:var(--color-success-100);color:var(--color-success)}.tag-error{background:var(--color-error-100);color:var(--color-error)}.tag-warning{background:var(--color-warning-100);color:var(--color-warning)}.tag-info{background:var(--color-info-100);color:var(--color-info)}
+.nav{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-4);border-bottom:var(--line) solid var(--color-divider)}.nav-brand{font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:var(--type-card);margin-inline-end:auto}.nav .btn[aria-current=page]{color:var(--color-accent);background:var(--color-accent-100);border-inline-start:var(--focus) solid var(--color-accent)}
+.table-wrap{overflow:auto;border:var(--line) solid var(--color-divider);border-radius:var(--radius-md);background:var(--color-surface)} .table{width:100%;border-collapse:collapse;font-size:var(--type-control);font-variant-numeric:tabular-nums}.table th{text-align:start;font-size:var(--type-caption);letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted);background:var(--color-bg);font-weight:var(--font-heading-weight);padding:var(--space-3);border-bottom:var(--line) solid var(--color-divider)}.table td{padding:var(--space-3);border-bottom:var(--line) solid var(--color-divider)}.table tbody tr:last-child td{border-bottom:0}.table tbody tr:hover{background:color-mix(in srgb,var(--color-text) 4%,transparent)}.table .btn{white-space:nowrap}
+.dialog{width:min(var(--dialog),calc(100% - 2 * var(--margin-sm)));max-height:calc(100% - 2 * var(--margin-sm));padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface);color:var(--color-text);box-shadow:var(--shadow-lg);border:var(--line) solid var(--color-divider)}.dialog::backdrop{background:var(--color-scrim)}.dialog-title{font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:var(--type-minor)}.dialog-body{font-size:var(--type-control);color:var(--color-muted)}.dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)}
+.skip{position:absolute;z-index:3;inset-inline-start:var(--space-3);inset-block-start:var(--space-3);background:var(--color-surface);padding:var(--space-2)}.skip:not(:focus){clip-path:inset(50%)}
+.topbar{min-height:var(--topbar);background:var(--color-surface);justify-content:space-between;flex-wrap:wrap}.brand,.row,.actions,.top-controls{display:flex;align-items:center;gap:var(--space-2)}.brand{min-width:0}.brand-mark,.symbol{display:grid;place-items:center;background:var(--color-accent-100);color:var(--color-accent);border-radius:var(--radius-md);flex:none;width:var(--target);height:var(--target)}.brand-mark{background:var(--color-feature);color:var(--color-feature-text);width:var(--control);height:var(--control)}.brand-mark .icon,.symbol .icon{width:var(--icon-lg);height:var(--icon-lg)}
+.brand-copy{display:grid;line-height:1.25}.brand-copy small{color:var(--color-muted);font-size:var(--type-caption);font-weight:var(--font-regular)}.top-controls{max-width:100%;flex-wrap:wrap}.top-controls .input{width:auto;max-width:100%}.role-control{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}.role-control label{font-size:var(--type-caption);color:var(--color-muted)}
+.app{min-height:calc(100vh - var(--topbar));display:grid;align-items:stretch}.sidebar{background:var(--color-surface);border-block-end:var(--line) solid var(--color-divider);min-width:0}.sidebar .nav{border:0;gap:var(--space-1);padding:var(--space-2) var(--margin-sm);flex-wrap:wrap}.sidebar .btn{justify-content:flex-start;gap:var(--space-2);padding-inline:var(--space-2);min-height:var(--target);border-inline-start:var(--focus) solid transparent}.rail-label,.rail-foot{display:none}
+main{min-width:0}.workspace{max-width:var(--content);margin-inline:auto;padding:var(--space-6) var(--margin-sm) var(--space-8)}.stack{display:grid;gap:var(--space-3)}.gap-section{gap:var(--space-6)}.cols,.cards{display:grid;gap:var(--gutter-sm)}.cols>*{min-width:0}.reading{max-width:var(--reading)}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-3);flex-wrap:wrap}.page-head p{color:var(--color-muted);margin:0;max-width:65ch}.eyebrow{display:flex;align-items:center;gap:var(--space-2);color:var(--color-accent);font-size:var(--type-caption);font-weight:var(--font-heading-weight);text-transform:uppercase;letter-spacing:.1em;margin:0 0 var(--space-2)}.eyebrow::before{content:'';inline-size:var(--space-4);block-size:var(--focus);background:currentColor}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.actions{flex-wrap:wrap}.section-heading{font-size:var(--type-minor);margin:0}.surface{background:var(--color-surface);border:var(--line) solid var(--color-divider);border-radius:var(--radius-lg);min-width:0}.inset{padding:var(--space-4)}
+.feature{position:relative;isolation:isolate;overflow:hidden;background:var(--color-feature);color:var(--color-feature-text);border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-6);min-height:calc(var(--target) * 5)}.feature .card-kicker,.feature .feature-meta{color:var(--color-feature-muted)}.feature h2{font-weight:var(--font-regular);margin:0}.feature-meta{font-size:var(--type-small);margin:var(--space-1) 0 0}.feature-art{position:absolute;inset-inline-end:0;inset-block-end:0;height:100%;width:min(50%,calc(var(--space-8) * 9));z-index:-1;color:var(--color-feature-line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--space-8) * 3.2)),1fr));gap:var(--space-4);margin:0}.facts dt{font-size:var(--type-label);color:var(--color-muted)}.facts dd{margin:var(--space-1) 0 0;font-weight:var(--font-heading-weight);overflow-wrap:anywhere}.hr{height:var(--line);border:0;margin:var(--space-2) 0;background:var(--color-divider)}.notice{padding:var(--space-3);border-radius:var(--radius-md);border-inline-start:var(--focus) solid currentColor;background:var(--color-info-100);color:var(--color-info);overflow-wrap:anywhere}.notice.success{background:var(--color-success-100);color:var(--color-success)}.notice.error{background:var(--color-error-100);color:var(--color-error)}.notice.warning{background:var(--color-warning-100);color:var(--color-warning)} .notice:empty{display:none}
+.quick-box{align-self:start}.quick-box .card > .btn{align-self:flex-start}.quick-box .card-body{max-width:38ch}.qr-wrap{display:grid;justify-items:center;text-align:center;padding:var(--space-6);gap:var(--space-2)}.qr-code{background:var(--color-qr-paper);color:var(--color-qr-ink);width:min(100%,var(--qr-size));height:auto;aspect-ratio:1;box-shadow:var(--shadow-sm);border-radius:var(--radius-md)}.scan-frame{display:grid;place-items:center;min-height:calc(var(--target) * 3);margin-block:var(--space-1);color:var(--color-accent);background:var(--color-accent-100);border-radius:var(--radius-md)}.scan-frame .icon{width:var(--target);height:var(--target)}.branch-field{min-width:min(100%,calc(var(--space-8) * 5))}.detail-back{justify-self:start}.record-name{font-weight:var(--font-heading-weight)} .email-note{display:flex;align-items:flex-start;gap:var(--space-2)}
+@media(min-width:640px){.topbar{padding-inline:var(--margin-md)}.workspace{padding-inline:var(--margin-md)}.sidebar .nav{padding-inline:var(--margin-md)}.cols,.cards{gap:var(--gutter)}.cols{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.inset{padding:var(--space-6)}}
+@media(min-width:1024px){.topbar{padding-inline:var(--margin-lg)}.workspace{padding:var(--space-8) var(--margin-lg)}.app{grid-template-columns:var(--rail) minmax(0,1fr)}.sidebar{display:flex;flex-direction:column;border-block-end:0;border-inline-end:var(--line) solid var(--color-divider)}.sidebar .nav{flex-direction:column;align-items:stretch;padding:0 var(--space-3)}.rail-label{display:block;margin:var(--space-6) var(--space-4) var(--space-2);font-size:var(--type-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--color-muted);font-weight:var(--font-heading-weight)}.rail-foot{display:flex;align-items:center;gap:var(--space-2);border-top:var(--line) solid var(--color-divider);margin:auto var(--space-3) 0;padding:var(--space-4) var(--space-1);color:var(--color-muted);font-size:var(--type-small)}.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:639px){h1{font-size:var(--type-section)}.brand-copy{font-size:var(--type-small-title)}.feature{padding:var(--space-4);min-height:calc(var(--target) * 4)}.topbar{padding-inline:var(--margin-sm)}}
+</style>
+</head>
+<body>
+<a class="skip" id="skip" href="#main">Skip to content</a>
+<header class="nav topbar" aria-label="Application header">
+  <div class="nav-brand brand"><span class="brand-mark" id="brand-icon"></span><span class="brand-copy">Gym Management Platform<small id="surface-name">Member Mobile App</small></span></div>
+  <div class="top-controls"><div class="role-control"><label for="persona">Preview as</label><select class="input" id="persona"></select></div><button class="btn btn-secondary btn-icon" type="button" id="theme" aria-label="Switch to dark theme" aria-pressed="false"></button></div>
+</header>
+<div class="app"><aside class="sidebar"><p class="rail-label" id="rail-label">Member app</p><nav class="nav" id="navigation" aria-label="Main navigation"></nav><div class="rail-foot" id="rail-foot"></div></aside><main id="main" tabindex="-1"></main></div>
+<dialog id="modal" class="dialog" aria-labelledby="dialog-title"></dialog>
+<script type="application/json" id="buildiq-prototype-meta">
+{"prototype_only":[{"id":"persona-switcher","description":"Switches between the four documented personas for review","selector":"#persona"},{"id":"checkout-scenario","description":"Simulates hosted provider confirmation, delay, duplicate confirmation, or decline without collecting card data","selector":"#payment-demo"},{"id":"sample-scans","description":"Supplies sample QR scans, including an unreadable code, without accessing a camera","selector":"#scan-sample"},{"id":"offline-simulation","description":"Simulates unavailable online eligibility verification","selector":"#offline"},{"id":"last-spot-simulation","description":"Simulates another eligible member taking the last class spot before confirmation","selector":"#last-spot"}]}
+</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const main = byId('main'), modal = byId('modal');
+const paths = {
+  activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>', card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20m-15 5h3"/>', qr:'<rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3m5 0v.01M12 7v3a2 2 0 0 1-2 2H7m-4 0h.01M12 3h.01M12 16v.01M12 21v.01M16 12h1m4 0v.01"/>', calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>', pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>', moon:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472 7 7 0 0 0 9.473 9.472Z"/>', sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>', arrow:'<path d="M5 12h14m-7-7 7 7-7 7"/>', back:'<path d="M19 12H5m7-7-7 7 7 7"/>', users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/>', search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>', scan:'<path d="M4 7V5a1 1 0 0 1 1-1h2m10 0h2a1 1 0 0 1 1 1v2m0 10v2a1 1 0 0 1-1 1h-2m-10 0H5a1 1 0 0 1-1-1v-2M7 12h10"/>', mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/>', shield:'<path d="M20 13c0 5-3.5 7-8 9-4.5-2-8-4-8-9V5l8-3 8 3z"/><path d="m9 12 2 2 4-4"/>', file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/>', check:'<path d="m5 12 4 4L19 6"/>', building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M9 6h.01M15 6h.01M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/>', close:'<path d="m18 6-12 12M6 6l12 12"/>'
+};
+const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
+const esc = value => String(value ?? '').replace(/[&<>"']/g, token => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[token]));
+const formats = {
+  date(isoDate) {return new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(isoDate+'T00:00:00Z'));},
+  dateTime(epochMs) {return new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'UTC',timeZoneName:'short'}).format(epochMs);},
+  period(year,quarter) {return `Q${quarter} ${new Intl.NumberFormat(undefined,{useGrouping:false}).format(year)}`;}
+};
+const personas = ['Member','Front-Desk Staff','Branch Manager','Central Management'];
+const branches = {harbor:'Harbor',riverside:'Riverside'};
+const rules = {home:'Home branch',selected:'Selected branches',all:'All branches'};
+const plans = [ {id:'flex',name:'Flex Access',rule:'selected',branches:['harbor','riverside']}, {id:'home',name:'Home Access',rule:'home',branches:[]}, {id:'all',name:'All Access',rule:'all',branches:[]} ];
+const members = [
+  {id:'M-1042',name:'Jordan Lee',email:'jordan.lee@example.test',home:'harbor',plan:'flex',start:'2026-12-15',end:'2027-01-15'},
+  {id:'M-1086',name:'Avery Patel',email:'avery.patel@example.test',home:'harbor',plan:'home',start:'2026-11-18',end:'2026-12-18'},
+  {id:'M-1140',name:'Sam Rivera',email:'sam.rivera@example.test',home:'riverside',plan:'all',start:'2026-12-21',end:'2027-01-21'},
+  {id:'M-1151',name:'Morgan Chen',email:'morgan.chen@example.test',home:'riverside',plan:'home',start:'2026-12-22',end:'2027-01-22'},
+  {id:'M-1160',name:'Taylor Brooks',email:'taylor.brooks@example.test',home:'riverside',plan:'flex',start:'2026-12-24',end:'2027-01-24'}
+];
+const sessions = [
+  {id:'strength',name:'Strength Circuit',branch:'harbor',when:Date.parse('2027-01-05T17:30Z'),capacity:12,bookings:[],other:8},
+  {id:'mobility',name:'Mobility Flow',branch:'harbor',when:Date.parse('2027-01-06T07:30Z'),capacity:10,bookings:['M-1042'],other:9},
+  {id:'cycle',name:'Indoor Cycling',branch:'riverside',when:Date.parse('2027-01-07T18:00Z'),capacity:14,bookings:['M-1140'],other:12},
+  {id:'pilates',name:'Mat Pilates',branch:'harbor',when:Date.parse('2027-01-09T09:00Z'),capacity:8,bookings:[],other:8}
+];
+const attendance = [
+  {member:'M-1042',branch:'harbor',when:Date.parse('2027-01-04T08:02Z'),via:'QR scan'},
+  {member:'M-1140',branch:'riverside',when:Date.parse('2027-01-04T08:16Z'),via:'Manual lookup'}
+];
+const rehearsal = [
+  {branch:'harbor',ref:'SRC-0184',id:'M-1042',status:'Matched',note:'Current term and selected-branch access match.'},
+  {branch:'harbor',ref:'SRC-0207',status:'Review needed',note:'Current term is missing an end date; not imported.'},
+  {branch:'harbor',ref:'SRC-0213',status:'Excluded',note:'Inactive membership; not imported.'},
+  {branch:'riverside',ref:'SRC-0261',id:'M-1140',status:'Matched',note:'Current term and all-branch access match.'},
+  {branch:'riverside',ref:'SRC-0270',status:'Review needed',note:'Source plan could not be matched; not imported.'}
+];
+const sampleDay='2027-01-04', sampleEpoch=Date.parse(sampleDay+'T09:00Z');
+const currentMember = members[0], emails = [], payments = [];
+let persona = personas[0], branch='harbor', activeScreen='membership', record=null, offline=false, result=null, search='', notice=null, dialogFocus=null, dialogTarget=null, checkout=null;
+const memberFor = id => members.find(item=>item.id===id);
+const planFor = id => plans.find(item=>item.id===id);
+const classFor = id => sessions.find(item=>item.id===id);
+const isActive = member => member.start<=sampleDay && member.end>=sampleDay;
+const allowed = (member, place) => {const plan=planFor(member.plan);return plan.rule==='all'||(plan.rule==='home'?member.home===place:plan.branches.includes(place));};
+const eligibility = (member,place) => !isActive(member)?(member.end<sampleDay?'Membership has expired.':'Membership is not active yet.'):!allowed(member,place)?`This plan does not allow access at ${branches[place]}.`:'';
+const allowedBranches = member => Object.keys(branches).filter(place=>allowed(member,place)).map(place=>branches[place]).join(', ');
+const spots = item => Math.max(0,item.capacity-item.other-item.bookings.length);
+const localStaff = () => persona===personas[1];
+const manager = () => persona===personas[2] || persona===personas[3];
+const central = () => persona===personas[3];
+const inScope = place => manager() && (central() || place==='harbor');
+const selectionMatch = place => inScope(place) && (branch==='all'||branch===place);
+const memberRows = () => members.filter(item=>selectionMatch(item.home));
+const sessionRows = () => sessions.filter(item=>selectionMatch(item.branch));
+const memberNav = [['membership','Membership','card'],['classes','Classes','calendar'],['check-in-qr','Check-in QR','qr']];
+const staffNav = [['scan-qr','Scan QR','scan'],['member-lookup','Member lookup','search']];
+const managerNav = [['memberships','Memberships','users'],['plans','Plans','shield'],['class-sessions','Class sessions','calendar'],['attendance','Attendance','activity'],['migration-review','Migration review','file']];
+const navigation = () => persona===personas[0]?memberNav:localStaff()?staffNav:managerNav.filter(item=>item[0]!=='plans'||central());
+const detail = {'class-detail':['Class details','classes'],'membership-detail':['Membership record','memberships'],'session-detail':['Class session','class-sessions']};
+const visibleDetails = () => persona===personas[0]?['class-detail']:manager()?['membership-detail','session-detail']:[];
+const dialogList = [
+  {key:'hosted-checkout',name:'Hosted checkout',screen:'membership'}, {key:'cancel-booking',name:'Cancel booking',screen:'class-detail'},
+  {key:'edit-membership',name:'Edit membership',screen:'membership-detail'}, {key:'edit-plan',name:'Edit plan',screen:'plans'},
+  {key:'publish-class',name:'Publish class session',screen:'class-sessions'}, {key:'edit-capacity',name:'Edit capacity',screen:'session-detail'}
+];
+const dialogues = () => dialogList.filter(item=> (item.screen==='membership'||item.screen==='class-detail')?persona===personas[0]:item.screen==='plans'?central():manager());
+const screens = () => [...navigation().map(([key,name])=>({key,name,tabs:[]})),...visibleDetails().map(key=>({key,name:detail[key][0],tabs:[]}))];
+const options = (items,selected) => items.map(([value,label])=>`<option value="${esc(value)}" ${value===selected?'selected':''}>${esc(label)}</option>`).join('');
+const tag = (label,type='neutral') => `<span class="tag tag-${type}">${esc(label)}</span>`;
+const btn = (label,action,value='',kind='secondary',symbol='') => `<button class="btn btn-${kind}" type="button" data-action="${action}" ${value!==''?`data-value="${esc(value)}"`:''}>${symbol?icon(symbol):''}${esc(label)}</button>`;
+const note = (text,type='info',id='') => `<div class="notice ${type}" ${id?`id="${id}"`:''}>${esc(text)}</div>`;
+const field = (id,label,control) => `<div class="field"><label for="${id}">${esc(label)}</label>${control}</div>`;
+const facts = list => `<dl class="facts">${list.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+const page = (context,title,desc,side='') => `<header class="page-head"><div><p class="eyebrow">${esc(context)}</p><h1 id="screen-title" tabindex="-1">${esc(title)}</h1><p>${esc(desc)}</p></div>${side}</header>`;
+const branchContext = () => central()?field('branch','Branch',`<select id="branch" class="input branch-field">${options([['all','All branches'],...Object.entries(branches)],branch)}</select>`):`<span class="row muted">${icon('pin')} Harbor branch</span>`;
+const table = (label,headers,rows) => rows.length?`<div class="table-wrap" tabindex="0" role="region" aria-label="${esc(label)}"><table class="table" aria-label="${esc(label)}"><thead><tr>${headers.map(header=>`<th scope="col">${esc(header)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:note('No records to show for this branch.');
+const featureArt = `<svg class="feature-art" viewBox="0 0 330 240" fill="none" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g stroke="currentColor" stroke-width="1"><circle cx="238" cy="160" r="32"/><circle cx="238" cy="160" r="49"/><circle cx="238" cy="160" r="66"/><circle cx="238" cy="160" r="83"/><circle cx="238" cy="160" r="100"/><circle cx="238" cy="160" r="117"/><circle cx="238" cy="160" r="134"/><circle cx="238" cy="160" r="151"/><path d="M86 160h244M238 8v232M130 52l188 188M130 268 330 68"/></g></svg>`;
+const statusBox = () => `<div id="status-message" class="notice ${notice?.type||''}" role="status">${esc(notice?.text||'')}</div>`;
+const back = (label,key) => `<div class="detail-back">${btn(label,'go',key,'ghost','back')}</div>`;
+const wasBooked = item => item.bookings.includes(currentMember.id);
+const classState = item => wasBooked(item)?tag('Booked','success'):eligibility(currentMember,item.branch)?tag('Not eligible','error'):spots(item)?tag(`${spots(item)} ${spots(item)===1?'spot':'spots'} left`,'accent'):tag('Full','warning');
+const memberStatus = item => isActive(item)?tag('Active','success'):item.end<sampleDay?tag('Expired','error'):tag('Not active','warning');
+const planScope = plan => plan.rule==='selected'?plan.branches.map(place=>branches[place]).join(', '):rules[plan.rule];
+function renderMembership(){
+  const plan=planFor(currentMember.plan);
+  const recent=[...payments].reverse().find(item=>item.member===currentMember.id);
+  const paymentStatus={pending:'Payment confirmation pending. Your current term is unchanged.',declined:'Payment was declined. Your current term is unchanged.',abandoned:'Checkout was left before confirmation. Your current term is unchanged.',confirmed:'Renewal confirmed. A receipt email was sent to your member email address.'};
+  const paymentType={pending:'warning',declined:'error',abandoned:'info',confirmed:'success'};
+  return `${page('Member app','Your membership','Review your plan, check where you can train, and renew when you’re ready.')}${statusBox()}<div class="cols"><section class="surface stack" aria-labelledby="current-plan"><div class="feature">${featureArt}<div class="row between wrap"><p class="card-kicker">Current membership</p>${memberStatus(currentMember)}</div><div><h2 id="current-plan">${esc(plan.name)}</h2><p class="feature-meta">${esc(currentMember.name)} <span aria-hidden="true">·</span> <span class="mono">${currentMember.id}</span></p></div></div><div class="inset stack"><h3 class="section-heading">Membership term</h3>${facts([['Term starts',formats.date(currentMember.start)],['Term ends',formats.date(currentMember.end)],['Home branch',branches[currentMember.home]]])}<hr class="hr"><div class="row between wrap"><div><h4 class="card-title">Manual renewal</h4><p class="card-body">One-time payment. No automatic charges.</p></div>${btn(recent?.status==='pending'?'Check payment status':'Renew membership','dialog','hosted-checkout','primary',recent?.status==='pending'?'activity':'card')}</div>${recent?note(paymentStatus[recent.status],paymentType[recent.status]):''}</div></section><aside class="quick-box stack"><section class="card"><span class="symbol">${icon('qr')}</span><p class="card-kicker">At the gym</p><h2 class="card-title">Check in with your QR</h2><p class="card-body">Show your member code at the front desk when you arrive.</p>${btn('Show check-in QR','go','check-in-qr','secondary','arrow')}</section><section class="card"><p class="card-kicker">Plan access</p><h2 class="card-title">Where you can train</h2><p class="card-body">${esc(rules[plan.rule])} access applies to gym check-ins and class bookings.</p><div class="row wrap">${Object.keys(branches).filter(place=>allowed(currentMember,place)).map(place=>`<span class="tag tag-accent">${icon('pin')}${branches[place]}</span>`).join('')||tag('No eligible branches')}</div></section></aside></div><p class="email-note muted no-margin">${icon('mail')}<small>Payment receipts and membership expiry reminders go to ${esc(currentMember.email)}.</small></p>`;
+}
+function renderClasses(){
+  const items=[...sessions].sort((left,right)=>left.when-right.when);
+  const cards=items.map(item=>`<article class="card"><div class="row between wrap"><p class="card-kicker">${esc(branches[item.branch])} branch</p>${classState(item)}</div><h2 class="card-title">${esc(item.name)}</h2><p class="card-body">${formats.dateTime(item.when)}</p><div class="actions">${btn(wasBooked(item)?'Manage booking':'View class','class-detail',item.id,'secondary','arrow')}</div></article>`).join('');
+  return `${page('Member app','Classes','Browse sessions, see available spots, and manage your bookings.')}<div class="cards three">${cards}</div>`;
+}
+function renderClassDetail(){
+  const item=classFor(record), booked=wasBooked(item), reason=eligibility(currentMember,item.branch)||(!spots(item)?'This session is full.':'');
+  return `${back('Back to classes','classes')}${page('Class details',item.name,`${branches[item.branch]} branch`,classState(item))}${statusBox()}<section class="surface inset reading stack" aria-label="Class booking">${facts([['Starts',formats.dateTime(item.when)],['Availability',`${spots(item)} of ${item.capacity} spots`]])}<hr class="hr">${booked?`<p class="no-margin">You have a confirmed booking for this session.</p><div class="actions">${btn('Cancel booking','dialog','cancel-booking')}</div>`:reason?note(reason,'warning'):`<div class="actions">${btn('Book class','book',item.id,'primary','calendar')}</div>${spots(item)===1?'<label class="check muted" for="last-spot"><input type="checkbox" id="last-spot"> Simulate another member booking the last spot</label>':''}`}<p class="email-note muted no-margin">${icon('mail')}<small>Booking and cancellation confirmations go to ${esc(currentMember.email)}.</small></p></section>`;
+}
+const qrRows = '111111100100001111111100000100101101000001101110101010001011101101110101000101011101101110101110101011101100000101011001000001111111101010101111111000000001000000000000101111100011001111100101001001111111000111110001110110101100110000110000101111001100111010110000100101100000000001000100100000111111100011010010010100000101110000110111101110101001010010000101110101011111101000101110101100101101100100000100111111100001111111101110100100100';
+function renderQR(){
+  const order=21, fill=Array.from(qrRows).map((bit,index)=>bit==='1'?`M${index%order+4} ${Math.floor(index/order)+4}h1v1h-1z`:'').join('');
+  return `${page('Member app','Check-in QR','Show this code to the front desk. Staff verify your membership and branch access before recording your visit.')}<div class="cols"><section class="surface qr-wrap" aria-label="Member QR code"><svg class="qr-code" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="Check-in QR code for ${esc(currentMember.name)}"><path fill="currentColor" d="${fill}"/></svg><h2 class="card-title">${esc(currentMember.name)}</h2><p class="card-body mono">${currentMember.id}</p></section><aside class="card quick-box"><p class="card-kicker">Front-desk support</p><h2 class="card-title">Can’t scan the code?</h2><p class="card-body">Give staff your name or member ID so they can look you up.</p></aside></div>`;
+}
+function captureAttendance(member,via){
+  if(!localStaff()||offline||eligibility(member,'harbor')) return false;
+  attendance.push({member:member.id,branch:'harbor',when:sampleEpoch+attendance.length*60000,via});return true;
+}
+function staffResult(){
+  if(offline)return note('Digital check-in is unavailable. No attendance was recorded. Follow the branch’s existing downtime procedure.','warning');
+  if(!result)return '';
+  if(!result.member)return note(result.message,'error');
+  const item=memberFor(result.member);
+  const reason=eligibility(item,'harbor');
+  return `<section class="card"><div class="row between wrap"><h2 class="card-title">${esc(item.name)}</h2>${result.saved?tag('Checked in','success'):reason?tag('Ineligible','error'):tag('Eligible','success')}</div><p class="card-body mono">${item.id}</p>${result.saved?note(`${item.name} checked in at Harbor. Attendance recorded.`,'success'):reason?note(`${reason} No attendance was recorded.`,'error'):`<p class="card-body">Active membership allows access at Harbor.</p><div class="actions">${btn('Record check-in','manual',item.id,'primary','check')}</div>`}</section>`;
+}
+const offlineControl = () => `<label class="check muted" for="offline"><input type="checkbox" id="offline" ${offline?'checked':''}> Simulate unavailable verification</label>`;
+function renderScan(){
+  return `${page('Front desk','Scan QR','Scan a member’s code to verify access and record arrival.',`<span class="row muted">${icon('pin')} Harbor branch</span>`)}<div class="cols"><section class="card"><p class="card-kicker">QR check-in</p><h2 class="card-title">Scan member code</h2><div class="scan-frame">${icon('scan')}</div>${field('scan-sample','Sample QR scan',`<select id="scan-sample" class="input">${options([...members.map(item=>[item.id,item.name]),['unreadable','Unreadable QR code']],result?.sample||currentMember.id)}</select>`)}<div class="actions">${btn('Scan QR','scan','','primary','scan')}${btn('Look up member','go','member-lookup','secondary','search')}</div>${offlineControl()}</section><div class="stack quick-box" id="verification" aria-live="polite">${staffResult()||`<section class="card"><span class="symbol">${icon('shield')}</span><h2 class="card-title">Ready to verify</h2><p class="card-body">The eligibility result and check-in confirmation appear here after a scan.</p></section>`}</div></div>`;
+}
+function renderLookup(){
+  const matches=search?members.filter(item=>`${item.name} ${item.id}`.toLowerCase().includes(search.toLowerCase())):[];
+  return `${page('Front desk','Member lookup','Find a member when their QR code is missing or unreadable.',`<span class="row muted">${icon('pin')} Harbor branch</span>`)}<div class="cols"><section class="card"><h2 class="card-title">Find a member</h2><form class="stack" id="lookup-form">${field('query','Member name or ID',`<input id="query" class="input" value="${esc(search)}" required placeholder="e.g. Jordan Lee or M-1042">`)}<div class="actions"><button class="btn btn-primary" type="submit">${icon('search')} Find member</button>${btn('Back to scan','go','scan-qr','ghost')}</div></form>${offlineControl()}${!offline&&search?(matches.length?`<hr class="hr"><div id="lookup-results" class="stack">${matches.map(item=>`<div class="row between wrap"><span>${esc(item.name)} <small class="muted mono">${item.id}</small></span>${btn('Verify access','lookup-verify',item.id)}</div>`).join('')}</div>`:note('No matching member. Check the name or member ID and try again.','warning')):''}</section><div class="stack quick-box" id="verification" aria-live="polite">${staffResult()||`<section class="card"><span class="symbol">${icon('shield')}</span><h2 class="card-title">Verify before recording</h2><p class="card-body">Manual check-in uses the same membership and branch checks as a QR scan.</p></section>`}</div></div>`;
+}
+function renderMemberships(){
+  return `${page('Management portal','Memberships','Review member records and maintain current membership terms.',branchContext())}${table('Membership records',['Member','Home branch','Plan','Term ends','Status','Action'],memberRows().map(item=>[`<span class="record-name">${esc(item.name)}</span><br><small class="mono muted">${item.id}</small>`,branches[item.home],esc(planFor(item.plan).name),formats.date(item.end),memberStatus(item),btn('View record','membership-detail',item.id,'ghost','arrow')]))}`;
+}
+function renderMembershipDetail(){
+  const item=memberFor(record), plan=planFor(item.plan);
+  return `${back('Back to memberships','memberships')}${page('Membership record',item.name,`${item.id} · ${branches[item.home]} branch`,memberStatus(item))}${statusBox()}<section class="surface inset stack reading" aria-label="Current member record"><div class="row between wrap"><h2 class="section-heading">Current membership</h2>${btn('Edit membership','dialog','edit-membership','primary')}</div>${facts([['Plan',esc(plan.name)],['Home branch',branches[item.home]],['Term starts',formats.date(item.start)],['Term ends',formats.date(item.end)],['Allowed branches',esc(allowedBranches(item)||'None')]])}</section>`;
+}
+function renderPlans(){
+  return `${page('Management portal','Plans','Set the branch access each plan grants for check-ins and class bookings.')}${statusBox()}<div class="cards three">${plans.map(item=>`<article class="card"><p class="card-kicker">${esc(rules[item.rule])} access</p><h2 class="card-title">${esc(item.name)}</h2><p class="card-body">${esc(item.rule==='home'?'Each member’s home branch only.':item.rule==='all'?'All configured branches.':planScope(item))}</p><div class="actions">${btn('Edit plan','edit-plan',item.id)}</div></article>`).join('')}</div>`;
+}
+function renderSessions(){
+  return `${page('Management portal','Class sessions','Publish branch classes and review bookings and capacity.',branchContext())}${statusBox()}<div class="actions">${btn('Publish class session','dialog','publish-class','primary','calendar')}</div>${table('Class sessions',['Class','Branch','Starts','Booked / capacity','Action'],sessionRows().map(item=>[`<span class="record-name">${esc(item.name)}</span>`,branches[item.branch],formats.dateTime(item.when),`${item.other+item.bookings.length} / ${item.capacity}`,btn('View session','session-detail',item.id,'ghost','arrow')]))}`;
+}
+function renderSessionDetail(){
+  const item=classFor(record);
+  return `${back('Back to class sessions','class-sessions')}${page('Class session',item.name,`${branches[item.branch]} branch`)}${statusBox()}<section class="surface inset stack" aria-label="Session information"><div class="row between wrap"><h2 class="section-heading">Session information</h2>${btn('Edit capacity','dialog','edit-capacity','primary')}</div>${facts([['Starts',formats.dateTime(item.when)],['Capacity',item.capacity],['Confirmed bookings',item.other+item.bookings.length],['Spots available',spots(item)]])}</section><h2 class="section-heading">Confirmed bookings</h2>${table('Confirmed bookings',['Member','Status'],[...item.bookings.map(id=>[esc(memberFor(id).name),tag('Confirmed','success')]),...(item.other?[[`${item.other} other ${item.other===1?'member':'members'}`,tag('Confirmed','success')]]:[])])}`;
+}
+function renderAttendance(){
+  const rows=attendance.filter(item=>selectionMatch(item.branch)).sort((left,right)=>right.when-left.when);
+  return `${page('Management portal','Attendance','Review recorded check-ins for the branches you oversee.',branchContext())}${table('Attendance records',['Member','Branch','Checked in','Method'],rows.map(item=>[esc(memberFor(item.member).name),branches[item.branch],formats.dateTime(item.when),esc(item.via)]))}`;
+}
+function renderMigration(){
+  const rows=rehearsal.filter(item=>selectionMatch(item.branch));
+  return `${page('Management portal','Migration review','Review the rehearsal for active member records and current terms before cutover.',branchContext())}<section class="surface inset stack" aria-label="Reconciliation summary"><h2 class="section-heading">Rehearsal reconciliation</h2>${facts([['Source records reviewed',rows.length],['Matched',rows.filter(item=>item.id).length],['Review needed',rows.filter(item=>item.status==='Review needed').length],['Excluded',rows.filter(item=>item.status==='Excluded').length]])}<p class="muted no-margin">Historical payments, attendance, and bookings are outside the import scope.</p></section>${table('Rehearsal records',['Source record','Branch','Result','Term and access check'],rows.map(item=>[`<span class="mono">${item.ref}</span>${item.id?`<br><small class="mono muted">${item.id}</small>`:''}`,branches[item.branch],tag(item.status,item.status==='Matched'?'success':item.status==='Review needed'?'warning':'neutral'),esc(item.note)]))}`;
+}
+const renderers={'membership':renderMembership,'classes':renderClasses,'class-detail':renderClassDetail,'check-in-qr':renderQR,'scan-qr':renderScan,'member-lookup':renderLookup,'memberships':renderMemberships,'membership-detail':renderMembershipDetail,'plans':renderPlans,'class-sessions':renderSessions,'session-detail':renderSessionDetail,'attendance':renderAttendance,'migration-review':renderMigration};
+function draw(focus=false){
+  const navKey=detail[activeScreen]?.[1]||activeScreen;
+  byId('navigation').innerHTML=navigation().map(([key,name,symbol])=>`<button class="btn" type="button" data-action="go" data-value="${key}" ${key===navKey?'aria-current="page"':''}>${icon(symbol)}${name}</button>`).join('');
+  byId('surface-name').textContent=persona===personas[0]?'Member Mobile App':localStaff()?'Front-Desk App':'Management Portal';
+  byId('rail-label').textContent=persona===personas[0]?'Member app':localStaff()?'Front desk':'Management portal';
+  byId('rail-foot').innerHTML=`${icon(persona===personas[0]?'users':'building')} ${persona===personas[0]?esc(currentMember.name):central()?'All branches':'Harbor branch'}`;
+  main.innerHTML=`<section class="workspace stack gap-section" data-screen="${activeScreen}" aria-labelledby="screen-title">${renderers[activeScreen]()}</section>`;
+  if(focus)byId('screen-title').focus();
+}
+function closeDialog(restore=true){
+  const prior=dialogFocus;dialogFocus=null;
+  if(modal.open)modal.close();
+  modal.removeAttribute('data-dialog');modal.innerHTML='';dialogTarget=null;
+  if(restore){if(prior?.isConnected)prior.focus();else byId('screen-title')?.focus();}
+}
+function show(key,tabKey,recordId=null,focus=false){
+  if(!screens().some(item=>item.key===key))return;
+  closeDialog(false);notice=null;result=null;search='';record=null;
+  if(key==='class-detail')record=classFor(recordId)?.id||sessions[0].id;
+  if(key==='membership-detail')record=(members.find(item=>item.id===recordId&&inScope(item.home))||memberRows()[0]||members.find(item=>inScope(item.home)))?.id;
+  if(key==='session-detail')record=(sessions.find(item=>item.id===recordId&&inScope(item.branch))||sessionRows()[0]||sessions.find(item=>inScope(item.branch)))?.id;
+  activeScreen=key;draw(focus);
+}
+function setPersona(name){
+  if(!personas.includes(name))return;
+  persona=name;branch=central()?'all':'harbor';offline=false;byId('persona').value=name;show(navigation()[0][0]);
+}
+const feedback = (text,type='success') => {notice={text,type};draw();const message=byId('status-message');if(message){message.tabIndex=-1;message.focus();}else byId('screen-title')?.focus();};
+const sendMail = (member,type) => emails.push({to:member.email,type});
+function book(item,simulate){
+  if(!item||persona!==personas[0])return;
+  if(wasBooked(item))return;
+  const reason=eligibility(currentMember,item.branch);
+  if(reason){feedback(reason,'error');return;}
+  if(simulate && spots(item)===1){const other=members.find(member=>member!==currentMember&&!item.bookings.includes(member.id)&&!eligibility(member,item.branch));if(other){item.bookings.push(other.id);sendMail(other,'Booking confirmation');}}
+  if(!spots(item)){feedback('The last spot is no longer available. No booking was made.','error');return;}
+  item.bookings.push(currentMember.id);sendMail(currentMember,'Booking confirmation');feedback('Booking confirmed. A confirmation email was sent.');
+}
+function startCheckout(){
+  checkout=[...payments].reverse().find(item=>item.member===currentMember.id&&item.status==='pending')||null;
+}
+function paymentAction(outcome){
+  if(persona!==personas[0]||modal.dataset.dialog!=='hosted-checkout')return;
+  if(outcome==='repeat'){if(checkout?.status==='confirmed')return;outcome='confirmed';}
+  if(!checkout){
+    const nextStart=new Date(Math.max(Date.parse(currentMember.end+'T00:00:00Z')+86400000,Date.parse(sampleDay+'T00:00:00Z')));
+    const nextEnd=new Date(nextStart.getTime()+30*86400000);
+    checkout={member:currentMember.id,status:'pending',exampleStart:nextStart.toISOString().slice(0,10),exampleEnd:nextEnd.toISOString().slice(0,10)};payments.push(checkout);
+  }
+  if(checkout.status==='confirmed')return;
+  checkout.status=outcome;
+  if(outcome==='confirmed'){
+    currentMember.start=currentMember.start>sampleDay||currentMember.end<sampleDay?checkout.exampleStart:currentMember.start;
+    currentMember.end=checkout.exampleEnd;sendMail(currentMember,'Payment receipt');
+  }
+}
+function formActions(label){return `<div class="dialog-actions"><button type="button" class="btn btn-secondary" data-action="close">Cancel</button><button type="submit" class="btn btn-primary">${esc(label)}</button></div>`;}
+const errorBox = '<p class="field-error" id="form-error" role="alert"></p>';
+function checkoutBody(){
+  const status=checkout?.status;
+  if(status==='confirmed')return `<div class="dialog-body">${note('Payment confirmed. Your membership term was updated once and a receipt email was sent.','success')}</div>${facts([['Term ends',formats.date(currentMember.end)]])}<div id="payment-demo" class="stack"><button type="button" class="btn btn-secondary" data-action="payment" data-value="repeat">Simulate duplicate confirmation</button><div id="checkout-result" role="status"></div></div><div class="dialog-actions">${btn('Return to membership','close','','primary')}</div>`;
+  if(status==='declined')return `<div class="dialog-body">${note('Payment declined. No payment receipt was sent and your term is unchanged.','error')}</div><div class="dialog-actions">${btn('Return to membership','close','','primary')}</div>`;
+  return `<p class="dialog-body no-margin">This one-time renewal uses hosted checkout. The gym does not collect or store card details.</p>${status==='pending'?note('Confirmation is pending. Your membership term has not changed.','warning'):''}<div id="payment-demo" class="stack"><div class="actions">${btn(status==='pending'?'Simulate provider confirmation':'Simulate confirmed payment','payment','confirmed','primary','card')}${btn('Simulate decline','payment','declined')}</div>${status==='pending'?'':`<div class="actions">${btn('Simulate pending confirmation','payment','pending','ghost')}</div>`}</div><div class="dialog-actions">${btn(status==='pending'?'Return to membership':'Leave checkout','payment-close')}</div>`;
+}
+function dialogBody(key,target){
+  if(key==='hosted-checkout')return checkoutBody();
+  if(key==='cancel-booking')return `<p class="dialog-body no-margin">Cancel your booking for ${esc(target.name)} at ${esc(branches[target.branch])} on ${formats.dateTime(target.when)}? The spot will reopen and you’ll receive a cancellation email.</p><div class="dialog-actions">${btn('Keep booking','close')}${btn('Cancel booking','cancel-confirm',target.id,'primary')}</div>`;
+  if(key==='edit-membership')return `<p class="dialog-body no-margin">${esc(target.name)} · ${esc(branches[target.home])} branch</p><form class="stack" id="edit-membership-form">${field('member-name','Member name',`<input class="input" id="member-name" value="${esc(target.name)}" required aria-describedby="form-error">`)}${field('member-plan','Plan',`<select id="member-plan" class="input" required>${options(plans.map(item=>[item.id,item.name]),target.plan)}</select>`)}${field('term-start','Term starts',`<input class="input" id="term-start" type="date" value="${target.start}" required aria-describedby="form-error">`)}${field('term-end','Term ends',`<input class="input" id="term-end" type="date" value="${target.end}" required aria-describedby="form-error">`)}${errorBox}${formActions('Save membership')}</form>`;
+  if(key==='edit-plan')return `<p class="dialog-body no-margin">${esc(target.name)}</p><form class="stack" id="edit-plan-form">${field('access-rule','Branch access',`<select class="input" id="access-rule" required>${options(Object.entries(rules),target.rule)}</select>`)}<fieldset id="selected-branches" ${target.rule==='selected'?'':'hidden'} aria-describedby="form-error"><legend>Allowed branches</legend>${Object.entries(branches).map(([key,name])=>`<label class="check" for="allow-${key}"><input id="allow-${key}" type="checkbox" ${target.branches.includes(key)?'checked':''}>${esc(name)}</label>`).join('')}</fieldset>${errorBox}${formActions('Save plan')}</form>`;
+  if(key==='publish-class')return `<form class="stack" id="publish-form">${field('class-name','Class name','<input class="input" id="class-name" required aria-describedby="form-error">')}${field('class-branch','Branch',`<select id="class-branch" class="input" required>${options(Object.entries(branches).filter(([key])=>inScope(key)),branch==='all'?'harbor':branch)}</select>`)}${field('start-time','Start date and time (UTC)','<input class="input" id="start-time" type="datetime-local" required aria-describedby="form-error">')}${field('capacity','Capacity','<input class="input" id="capacity" type="number" min="1" step="1" required aria-describedby="form-error">')}${errorBox}${formActions('Publish class session')}</form>`;
+  return `<p class="dialog-body no-margin">${esc(target.name)} · ${target.other+target.bookings.length} confirmed bookings</p><form class="stack" id="capacity-form">${field('capacity','Capacity',`<input class="input" id="capacity" type="number" min="${Math.max(1,target.other+target.bookings.length)}" step="1" value="${target.capacity}" required aria-describedby="form-error">`)}${errorBox}${formActions('Save capacity')}</form>`;
+}
+function paintDialog(spec,target){
+  modal.dataset.dialog=spec.key;modal.innerHTML=`<div class="stack"><div class="row between"><h2 id="dialog-title" class="dialog-title no-margin" tabindex="-1">${esc(spec.name)}</h2><button class="btn btn-secondary btn-icon" type="button" data-action="close" aria-label="Close dialog">${icon('close')}</button></div>${dialogBody(spec.key,target)}</div>`;
+  if(!modal.open)modal.showModal();byId('dialog-title').focus();
+}
+function openDialog(key,targetId=null,preview=false){
+  const spec=dialogues().find(item=>item.key===key);if(!spec)return;
+  const prior=document.activeElement;
+  closeDialog(false);dialogFocus=prior;
+  if(activeScreen!==spec.screen){show(spec.screen,undefined,targetId);dialogFocus=null;}
+  if(key==='hosted-checkout')startCheckout();
+  if(key==='cancel-booking'){
+    const current=classFor(record);dialogTarget=current&&wasBooked(current)?current:(sessions.find(wasBooked)||(preview?sessions[1]:null));
+    if(!dialogTarget)return;
+    if(dialogTarget.id!==record){show('class-detail',undefined,dialogTarget.id);dialogFocus=null;dialogTarget=classFor(record);}
+  }
+  if(key==='edit-membership')dialogTarget=memberFor(record);
+  if(key==='edit-plan')dialogTarget=planFor(targetId)||plans[0];
+  if(key==='edit-capacity')dialogTarget=classFor(record);
+  paintDialog(spec,dialogTarget);
+}
+function finish(text){closeDialog(false);feedback(text);}
+function formError(control,text){byId('form-error').textContent=text;control.setAttribute('aria-invalid','true');control.focus();}
+const updateStaff = focusId => {draw();(byId(focusId)||byId('verification'))?.focus();};
+document.addEventListener('click',event=>{
+  const control=event.target.closest('[data-action]');if(!control)return;
+  const {action,value}=control.dataset;
+  if(action==='go')show(value,undefined,null,true);
+  if(Object.hasOwn(detail,action))show(action,undefined,value,true);
+  if(action==='dialog')openDialog(value);
+  if(action==='edit-plan')openDialog('edit-plan',value);
+  if(action==='book')book(classFor(value),Boolean(byId('last-spot')?.checked));
+  if(action==='close'||action==='payment-close'){
+    if(modal.dataset.dialog==='hosted-checkout'){
+      if(!checkout)paymentAction('abandoned');
+      closeDialog(false);draw(true);
+    }else closeDialog();
+  }
+  if(action==='payment'){
+    paymentAction(value);
+    if(value==='repeat')byId('checkout-result').textContent='Already applied. The membership term and receipt are unchanged.';
+    else paintDialog(dialogList[0],null);
+  }
+  if(action==='cancel-confirm'&&persona===personas[0]){
+    const item=classFor(value);
+    if(wasBooked(item)){item.bookings=item.bookings.filter(id=>id!==currentMember.id);sendMail(currentMember,'Cancellation confirmation');finish('Booking cancelled. A spot reopened and a cancellation email was sent.');}else{closeDialog(false);feedback('This booking is no longer confirmed.','info');}
+  }
+  if(action==='scan'&&localStaff()){
+    const sample=byId('scan-sample').value, item=memberFor(sample);
+    if(offline)result=null;
+    else if(!item)result={sample,message:'This QR code couldn’t be read. Look up the member to verify access.'};
+    else result={sample,member:item.id,saved:captureAttendance(item,'QR scan')};
+    updateStaff('scan-sample');
+  }
+  if(action==='lookup-verify'&&localStaff()&&!offline){result={member:value,saved:false};draw();const verify=byId('verification');verify.tabIndex=-1;verify.focus();}
+  if(action==='manual'&&localStaff()&&!offline&&activeScreen==='member-lookup'&&result?.member===value){result={member:value,saved:captureAttendance(memberFor(value),'Manual lookup')};draw();const verify=byId('verification');verify.tabIndex=-1;verify.focus();}
+});
+document.addEventListener('submit',event=>{
+  event.preventDefault();const key=event.target.id;
+  if(key==='lookup-form'&&localStaff()){
+    search=byId('query').value.trim();result=null;if(!search){byId('query').focus();return;}
+    if(!offline){const matches=members.filter(item=>`${item.name} ${item.id}`.toLowerCase().includes(search.toLowerCase()));if(matches.length===1)result={member:matches[0].id,saved:false};}
+    updateStaff('query');return;
+  }
+  if(key==='edit-membership-form'&&dialogTarget&&inScope(dialogTarget.home)){
+    const name=byId('member-name'), start=byId('term-start'), end=byId('term-end');
+    if(!name.value.trim())return formError(name,'Enter a member name.');
+    if(end.value<start.value)return formError(end,'Enter an end date on or after the start date.');
+    Object.assign(dialogTarget,{name:name.value.trim(),plan:byId('member-plan').value,start:start.value,end:end.value});finish('Membership saved. The member can view the updated plan and term.');
+  }
+  if(key==='edit-plan-form'&&central()){
+    const rule=byId('access-rule').value, selected=Object.keys(branches).filter(place=>byId('allow-'+place).checked);
+    if(rule==='selected'&&!selected.length)return formError(byId('allow-harbor'),'Select at least one allowed branch.');
+    dialogTarget.rule=rule;dialogTarget.branches=rule==='selected'?selected:[];finish('Plan access saved for check-ins and class bookings.');
+  }
+  if(key==='publish-form'){
+    const place=byId('class-branch').value,name=byId('class-name'),when=Date.parse(byId('start-time').value+'Z');
+    if(!inScope(place))return formError(byId('class-branch'),'Choose a branch you manage.');
+    if(!name.value.trim())return formError(name,'Enter a class name.');
+    if(!Number.isFinite(when))return formError(byId('start-time'),'Enter a valid start date and time.');
+    const capacity=byId('capacity').valueAsNumber;
+    if(!Number.isSafeInteger(capacity)||capacity<1)return formError(byId('capacity'),'Enter a whole number greater than zero.');
+    sessions.push({id:`session-${sessions.length+1}`,name:name.value.trim(),branch:place,when,capacity,other:0,bookings:[]});if(central()&&branch!=='all')branch=place;finish('Class session published. Eligible members can book available spots.');
+  }
+  if(key==='capacity-form'&&dialogTarget&&inScope(dialogTarget.branch)){
+    const control=byId('capacity'), capacity=control.valueAsNumber;
+    if(!Number.isSafeInteger(capacity)||capacity<Math.max(1,dialogTarget.other+dialogTarget.bookings.length))return formError(control,'Capacity cannot be lower than the confirmed bookings or one spot.');
+    dialogTarget.capacity=capacity;finish('Class capacity saved.');
+  }
+});
+document.addEventListener('change',event=>{
+  const control=event.target;
+  if(control.id==='branch'&&central()&&(control.value==='all'||inScope(control.value))){branch=control.value;draw();byId('branch').focus();}
+  if(control.id==='access-rule'){byId('selected-branches').hidden=control.value!=='selected';byId('form-error').textContent='';}
+  if(control.id==='offline'&&localStaff()){offline=control.checked;result=null;updateStaff('offline');}
+});
+modal.addEventListener('cancel',event=>{event.preventDefault();if(modal.dataset.dialog==='hosted-checkout'){if(!checkout)paymentAction('abandoned');closeDialog(false);draw(true);}else closeDialog();});
+byId('skip').addEventListener('click',event=>{event.preventDefault();main.focus();});
+byId('brand-icon').innerHTML=icon('activity');
+byId('persona').innerHTML=options(personas.map(name=>[name,name]),persona);
+byId('persona').addEventListener('change',event=>setPersona(event.target.value));
+const theme=byId('theme');
+theme.innerHTML=icon('moon');
+theme.addEventListener('click',()=>{
+  const dark=document.documentElement.dataset.theme!=='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.colorScheme=dark?'dark':'light';
+  theme.setAttribute('aria-pressed',String(dark));theme.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} theme`);theme.innerHTML=icon(dark?'sun':'moon');
+});
+window.buildiqPrototype={personas:[...personas],setPersona,get screens(){return screens();},show:(key,tab)=>show(key,tab),get dialogs(){return dialogues();},openDialog:key=>openDialog(key,null,true),formats};
+draw();
+</script>
+</body>
+</html>
+
+

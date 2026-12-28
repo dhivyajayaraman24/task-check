@@ -1,0 +1,141 @@
+{
+  "source_sha256": "bdb8912df3af7944b0212d210837b51279311a50c81b6b4fdc83737abfb44847",
+  "files": [
+    {
+      "path": "components.css",
+      "size": 15265
+    },
+    {
+      "path": "dialogs/cancel-booking.html",
+      "size": 888
+    },
+    {
+      "path": "dialogs/edit-capacity.html",
+      "size": 1012
+    },
+    {
+      "path": "dialogs/edit-capacity.png",
+      "size": 71314
+    },
+    {
+      "path": "dialogs/edit-membership.html",
+      "size": 1603
+    },
+    {
+      "path": "dialogs/edit-membership.png",
+      "size": 69667
+    },
+    {
+      "path": "dialogs/edit-plan.html",
+      "size": 1394
+    },
+    {
+      "path": "dialogs/edit-plan.png",
+      "size": 68212
+    },
+    {
+      "path": "dialogs/hosted-checkout.html",
+      "size": 731
+    },
+    {
+      "path": "dialogs/publish-class.html",
+      "size": 1488
+    },
+    {
+      "path": "dialogs/publish-class.png",
+      "size": 82617
+    },
+    {
+      "path": "digest.md",
+      "size": 6207
+    },
+    {
+      "path": "screens/attendance.html",
+      "size": 1055
+    },
+    {
+      "path": "screens/attendance.png",
+      "size": 58308
+    },
+    {
+      "path": "screens/check-in-qr.html",
+      "size": 3915
+    },
+    {
+      "path": "screens/class-detail.html",
+      "size": 1419
+    },
+    {
+      "path": "screens/class-sessions.html",
+      "size": 1996
+    },
+    {
+      "path": "screens/class-sessions.png",
+      "size": 80660
+    },
+    {
+      "path": "screens/classes.html",
+      "size": 1340
+    },
+    {
+      "path": "screens/member-lookup.html",
+      "size": 1682
+    },
+    {
+      "path": "screens/membership-detail.html",
+      "size": 1065
+    },
+    {
+      "path": "screens/membership-detail.png",
+      "size": 56624
+    },
+    {
+      "path": "screens/membership.html",
+      "size": 3543
+    },
+    {
+      "path": "screens/memberships.html",
+      "size": 1824
+    },
+    {
+      "path": "screens/memberships.png",
+      "size": 88606
+    },
+    {
+      "path": "screens/migration-review.html",
+      "size": 1716
+    },
+    {
+      "path": "screens/migration-review.png",
+      "size": 101680
+    },
+    {
+      "path": "screens/plans.html",
+      "size": 1037
+    },
+    {
+      "path": "screens/plans.png",
+      "size": 55218
+    },
+    {
+      "path": "screens/scan-qr.html",
+      "size": 1994
+    },
+    {
+      "path": "screens/session-detail.html",
+      "size": 1394
+    },
+    {
+      "path": "screens/session-detail.png",
+      "size": 62444
+    },
+    {
+      "path": "tokens.css",
+      "size": 4255
+    },
+    {
+      "path": "ui-contract.json",
+      "size": 22827
+    }
+  ]
+}

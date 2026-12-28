@@ -1,0 +1,1140 @@
+{
+  "version": 1,
+  "source_sha256": "bdb8912df3af7944b0212d210837b51279311a50c81b6b4fdc83737abfb44847",
+  "fallback": false,
+  "personas": [
+    "Member",
+    "Front-Desk Staff",
+    "Branch Manager",
+    "Central Management"
+  ],
+  "nav": [
+    {
+      "group": "Management portal",
+      "items": [
+        {
+          "label": "Memberships",
+          "screen": "memberships"
+        },
+        {
+          "label": "Plans",
+          "screen": "plans"
+        },
+        {
+          "label": "Class sessions",
+          "screen": "class-sessions"
+        },
+        {
+          "label": "Attendance",
+          "screen": "attendance"
+        },
+        {
+          "label": "Migration review",
+          "screen": "migration-review"
+        }
+      ]
+    },
+    {
+      "group": "Member app",
+      "items": [
+        {
+          "label": "Membership",
+          "screen": "membership"
+        },
+        {
+          "label": "Classes",
+          "screen": "classes"
+        },
+        {
+          "label": "Check-in QR",
+          "screen": "check-in-qr"
+        }
+      ]
+    },
+    {
+      "group": "Front desk",
+      "items": [
+        {
+          "label": "Scan QR",
+          "screen": "scan-qr"
+        },
+        {
+          "label": "Member lookup",
+          "screen": "member-lookup"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "key": "plans",
+      "name": "Plans",
+      "tab": null,
+      "personas": [
+        "Central Management"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Plans"
+        },
+        {
+          "level": 2,
+          "text": "Flex Access"
+        },
+        {
+          "level": 2,
+          "text": "Home Access"
+        },
+        {
+          "level": 2,
+          "text": "All Access"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Edit plan",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": [
+        "edit-plan"
+      ]
+    },
+    {
+      "key": "memberships",
+      "name": "Memberships",
+      "tab": null,
+      "personas": [
+        "Central Management",
+        "Branch Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Memberships"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": false,
+          "options": [
+            "All branches",
+            "Harbor",
+            "Riverside"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "View record",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Membership records",
+          "columns": [
+            "Member",
+            "Home branch",
+            "Plan",
+            "Term ends",
+            "Status",
+            "Action"
+          ]
+        }
+      ],
+      "statuses": [
+        "Active",
+        "Expired"
+      ],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "class-sessions",
+      "name": "Class sessions",
+      "tab": null,
+      "personas": [
+        "Central Management",
+        "Branch Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Class sessions"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": false,
+          "options": [
+            "All branches",
+            "Harbor",
+            "Riverside"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "Publish class session",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        },
+        {
+          "label": "View session",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Class sessions",
+          "columns": [
+            "Class",
+            "Branch",
+            "Starts",
+            "Booked / capacity",
+            "Action"
+          ]
+        }
+      ],
+      "statuses": [],
+      "states": [],
+      "dialogs": [
+        "publish-class"
+      ]
+    },
+    {
+      "key": "attendance",
+      "name": "Attendance",
+      "tab": null,
+      "personas": [
+        "Central Management",
+        "Branch Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Attendance"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": false,
+          "options": [
+            "All branches",
+            "Harbor",
+            "Riverside"
+          ]
+        }
+      ],
+      "actions": [],
+      "tables": [
+        {
+          "label": "Attendance records",
+          "columns": [
+            "Member",
+            "Branch",
+            "Checked in",
+            "Method"
+          ]
+        }
+      ],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "migration-review",
+      "name": "Migration review",
+      "tab": null,
+      "personas": [
+        "Central Management",
+        "Branch Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Migration review"
+        },
+        {
+          "level": 2,
+          "text": "Rehearsal reconciliation"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": false,
+          "options": [
+            "All branches",
+            "Harbor",
+            "Riverside"
+          ]
+        }
+      ],
+      "actions": [],
+      "tables": [
+        {
+          "label": "Rehearsal records",
+          "columns": [
+            "Source record",
+            "Branch",
+            "Result",
+            "Term and access check"
+          ]
+        }
+      ],
+      "statuses": [
+        "Matched",
+        "Review needed",
+        "Excluded"
+      ],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "membership-detail",
+      "name": "Membership record",
+      "tab": null,
+      "personas": [
+        "Central Management",
+        "Branch Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Jordan Lee"
+        },
+        {
+          "level": 2,
+          "text": "Current membership"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Back to memberships",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        },
+        {
+          "label": "Edit membership",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [
+        "Active"
+      ],
+      "states": [],
+      "dialogs": [
+        "edit-membership"
+      ]
+    },
+    {
+      "key": "session-detail",
+      "name": "Class session",
+      "tab": null,
+      "personas": [
+        "Central Management",
+        "Branch Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Strength Circuit"
+        },
+        {
+          "level": 2,
+          "text": "Session information"
+        },
+        {
+          "level": 2,
+          "text": "Confirmed bookings"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Back to class sessions",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        },
+        {
+          "label": "Edit capacity",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Confirmed bookings",
+          "columns": [
+            "Member",
+            "Status"
+          ]
+        }
+      ],
+      "statuses": [
+        "Confirmed"
+      ],
+      "states": [],
+      "dialogs": [
+        "edit-capacity"
+      ]
+    },
+    {
+      "key": "membership",
+      "name": "Membership",
+      "tab": null,
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Your membership"
+        },
+        {
+          "level": 2,
+          "text": "Flex Access"
+        },
+        {
+          "level": 3,
+          "text": "Membership term"
+        },
+        {
+          "level": 4,
+          "text": "Manual renewal"
+        },
+        {
+          "level": 2,
+          "text": "Check in with your QR"
+        },
+        {
+          "level": 2,
+          "text": "Where you can train"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Renew membership",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        },
+        {
+          "label": "Show check-in QR",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [
+        "Active",
+        "Harbor",
+        "Riverside"
+      ],
+      "states": [],
+      "dialogs": [
+        "hosted-checkout"
+      ]
+    },
+    {
+      "key": "classes",
+      "name": "Classes",
+      "tab": null,
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Classes"
+        },
+        {
+          "level": 2,
+          "text": "Strength Circuit"
+        },
+        {
+          "level": 2,
+          "text": "Mobility Flow"
+        },
+        {
+          "level": 2,
+          "text": "Indoor Cycling"
+        },
+        {
+          "level": 2,
+          "text": "Mat Pilates"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "View class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Manage booking",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [
+        "4 spots left",
+        "Booked",
+        "1 spot left",
+        "Full"
+      ],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "check-in-qr",
+      "name": "Check-in QR",
+      "tab": null,
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Check-in QR"
+        },
+        {
+          "level": 2,
+          "text": "Jordan Lee"
+        },
+        {
+          "level": 2,
+          "text": "Can’t scan the code?"
+        }
+      ],
+      "fields": [],
+      "actions": [],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "class-detail",
+      "name": "Class details",
+      "tab": null,
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Strength Circuit"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Back to classes",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        },
+        {
+          "label": "Book class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [
+        "4 spots left"
+      ],
+      "states": [],
+      "dialogs": [
+        "cancel-booking"
+      ]
+    },
+    {
+      "key": "scan-qr",
+      "name": "Scan QR",
+      "tab": null,
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Scan QR"
+        },
+        {
+          "level": 2,
+          "text": "Scan member code"
+        },
+        {
+          "level": 2,
+          "text": "Ready to verify"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Scan QR",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        },
+        {
+          "label": "Look up member",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "member-lookup",
+      "name": "Member lookup",
+      "tab": null,
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Member lookup"
+        },
+        {
+          "level": 2,
+          "text": "Find a member"
+        },
+        {
+          "level": 2,
+          "text": "Verify before recording"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Member name or ID",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Find member",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        },
+        {
+          "label": "Back to scan",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    }
+  ],
+  "dialogs": [
+    {
+      "key": "edit-plan",
+      "name": "Edit plan",
+      "screen": "plans",
+      "personas": [
+        "Central Management"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Edit plan"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch access",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Home branch",
+            "Selected branches",
+            "All branches"
+          ]
+        },
+        {
+          "label": "Harbor",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "label": "Riverside",
+          "type": "checkbox",
+          "required": false
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Save plan",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Save plan"
+      ]
+    },
+    {
+      "key": "edit-membership",
+      "name": "Edit membership",
+      "screen": "membership-detail",
+      "personas": [
+        "Central Management",
+        "Branch Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Edit membership"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Member name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "Plan",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Flex Access",
+            "Home Access",
+            "All Access"
+          ]
+        },
+        {
+          "label": "Term starts",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Term ends",
+          "type": "date",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Save membership",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Save membership"
+      ]
+    },
+    {
+      "key": "publish-class",
+      "name": "Publish class session",
+      "screen": "class-sessions",
+      "personas": [
+        "Central Management",
+        "Branch Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Publish class session"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Class name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Harbor",
+            "Riverside"
+          ]
+        },
+        {
+          "label": "Start date and time (UTC)",
+          "type": "datetime-local",
+          "required": true
+        },
+        {
+          "label": "Capacity",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Publish class session",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Publish class session"
+      ]
+    },
+    {
+      "key": "edit-capacity",
+      "name": "Edit capacity",
+      "screen": "session-detail",
+      "personas": [
+        "Central Management",
+        "Branch Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Edit capacity"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Capacity",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Save capacity",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Save capacity"
+      ]
+    },
+    {
+      "key": "hosted-checkout",
+      "name": "Hosted checkout",
+      "screen": "membership",
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Hosted checkout"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Leave checkout",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Leave checkout"
+      ]
+    },
+    {
+      "key": "cancel-booking",
+      "name": "Cancel booking",
+      "screen": "class-detail",
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Cancel booking"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Keep booking",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Cancel booking",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Keep booking",
+        "Cancel booking"
+      ]
+    }
+  ],
+  "formats": {
+    "examples": [
+      {
+        "fn": "date",
+        "input": "2026-01-04",
+        "output": "Jan 4, 2026"
+      },
+      {
+        "fn": "date",
+        "input": "2027-01-04",
+        "output": "Jan 4, 2027"
+      },
+      {
+        "fn": "dateTime",
+        "input": 1799055000000,
+        "output": "Jan 4, 2027, 9:30 AM UTC"
+      },
+      {
+        "fn": "period",
+        "input": [
+          2027,
+          1
+        ],
+        "output": "Q1 2027"
+      }
+    ]
+  },
+  "fonts": {
+    "body": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "btn": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  },
+  "prototype_only": [
+    {
+      "id": "persona-switcher",
+      "description": "Switches between the four documented personas for review",
+      "selector": "#persona"
+    },
+    {
+      "id": "checkout-scenario",
+      "description": "Simulates hosted provider confirmation, delay, duplicate confirmation, or decline without collecting card data",
+      "selector": "#payment-demo"
+    },
+    {
+      "id": "sample-scans",
+      "description": "Supplies sample QR scans, including an unreadable code, without accessing a camera",
+      "selector": "#scan-sample"
+    },
+    {
+      "id": "offline-simulation",
+      "description": "Simulates unavailable online eligibility verification",
+      "selector": "#offline"
+    },
+    {
+      "id": "last-spot-simulation",
+      "description": "Simulates another eligible member taking the last class spot before confirmation",
+      "selector": "#last-spot"
+    }
+  ]
+}
