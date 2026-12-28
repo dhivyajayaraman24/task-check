@@ -17,6 +17,7 @@ def test_ac_001_preview_manifest_starts_both_processes_and_health_is_reachable()
 
     assert manifest == {
         "version": 1,
+        "showLoginCredentials": False,
         "processes": [
             {
                 "type": "fastapi",

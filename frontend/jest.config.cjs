@@ -1,5 +1,8 @@
 module.exports = {
+  collectCoverageFrom: ["src/preview-contract.cjs", "src/lib/formats.js"],
   testEnvironment: "node",
-  collectCoverageFrom: ["src/preview-contract.cjs"],
-  testMatch: ["**/__tests__/**/*.test.cjs"]
+  testMatch: ["**/__tests__/**/*.test.cjs", "**/src/lib/**/*.test.js"],
+  transform: {
+    "^.+\\.js$": "<rootDir>/jest-esm-transformer.cjs"
+  }
 };

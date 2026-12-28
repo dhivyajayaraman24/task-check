@@ -1,0 +1,45 @@
+#root {
+  min-height: 100vh;
+}
+
+.filters {
+  align-items: flex-end;
+  background: var(--color-surface);
+  border: var(--line) solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tabs [aria-selected="true"] {
+  background: var(--color-accent-100);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.metric-card {
+  min-height: calc(var(--target) * 2);
+}
+
+.metric-value {
+  font-family: var(--font-heading);
+  font-size: var(--type-minor);
+  font-weight: var(--font-heading-weight);
+  margin: 0;
+}
+
+.empty-state {
+  align-items: flex-start;
+  background: var(--color-bg);
+  border-style: dashed;
+  margin: 0;
+}
+
+.dialog form + .dialog-actions {
+  margin-top: 0;
+}

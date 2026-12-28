@@ -25,6 +25,7 @@ describe("Preview contract", () => {
 
     expect(manifest).toEqual({
       version: 1,
+      showLoginCredentials: false,
       processes: [
         {
           type: "fastapi",
