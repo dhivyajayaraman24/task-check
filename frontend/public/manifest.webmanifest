@@ -1,0 +1,8 @@
+{
+  "name": "Pulse Fit",
+  "short_name": "Pulse Fit",
+  "start_url": "/member/membership",
+  "scope": "/",
+  "display": "standalone",
+  "icons": []
+}
