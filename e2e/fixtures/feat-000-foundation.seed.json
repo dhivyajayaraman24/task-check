@@ -1,0 +1,204 @@
+{
+  "feature": {
+    "id": "FEAT-000",
+    "name": "Platform Foundation"
+  },
+  "fixedClock": "2026-03-16T14:00:00Z",
+  "records": {
+    "apiResponses": [
+      {
+        "id": "api-health-ok",
+        "method": "GET",
+        "path": "/api/health",
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      }
+    ],
+    "workspaces": [
+      {
+        "id": "workspace-member-app",
+        "name": "Member app",
+        "route": "/member",
+        "expectedStatus": "Signed in"
+      },
+      {
+        "id": "workspace-staff-console",
+        "name": "Staff console",
+        "route": "/staff",
+        "expectedStatus": "Signed in"
+      },
+      {
+        "id": "workspace-manager-portal",
+        "name": "Manager portal",
+        "route": "/portal",
+        "expectedStatus": "Signed in"
+      }
+    ],
+    "personas": [
+      {
+        "id": "persona-member-ash-rivera",
+        "displayName": "Ash Rivera",
+        "label": "Member persona",
+        "session": {
+          "subject": "member-ash-rivera",
+          "identity_provider": "gateway",
+          "roles": [
+            "member"
+          ],
+          "member_id": "member-ash-rivera",
+          "staff_id": null,
+          "branch_ids": [
+            "br-north-loop"
+          ]
+        },
+        "workspaceId": "workspace-member-app"
+      },
+      {
+        "id": "persona-staff-jordan-lee",
+        "displayName": "Jordan Lee",
+        "label": "Staff persona",
+        "session": {
+          "subject": "staff-jordan-lee",
+          "identity_provider": "gateway",
+          "roles": [
+            "front_desk",
+            "trainer"
+          ],
+          "member_id": null,
+          "staff_id": "staff-jordan-lee",
+          "branch_ids": [
+            "br-north-loop",
+            "br-west-market"
+          ]
+        },
+        "workspaceId": "workspace-staff-console"
+      },
+      {
+        "id": "persona-manager-morgan-chen",
+        "displayName": "Morgan Chen",
+        "label": "Manager persona",
+        "session": {
+          "subject": "manager-morgan-chen",
+          "identity_provider": "gateway",
+          "roles": [
+            "branch_manager",
+            "ops"
+          ],
+          "member_id": null,
+          "staff_id": "manager-morgan-chen",
+          "branch_ids": [
+            "br-north-loop",
+            "br-west-market",
+            "br-lakeview"
+          ]
+        },
+        "workspaceId": "workspace-manager-portal"
+      }
+    ],
+    "identityAdapters": [
+      {
+        "id": "identity-adapter-synthetic-available",
+        "state": "available",
+        "provider": "synthetic",
+        "request": {
+          "method": "POST",
+          "path": "/api/v1/session/sign-in",
+          "body": {
+            "return_path": "/",
+            "audience": "staff"
+          }
+        },
+        "response": {
+          "status": 200,
+          "body": {
+            "session_id": "signin-session-foundation",
+            "authorization_url": "/api/v1/session/callback?client_id=pulse-fit&redirect_uri=%2Fapi%2Fv1%2Fsession%2Fcallback&response_type=code&scope=openid+profile+email&state=state-foundation&return_path=%2F&audience=staff",
+            "expires_at": "2026-03-16T14:10:00Z",
+            "provider": "synthetic",
+            "state": "state-foundation"
+          }
+        }
+      },
+      {
+        "id": "identity-adapter-unavailable",
+        "state": "unavailable",
+        "provider": "unavailable",
+        "request": {
+          "method": "POST",
+          "path": "/api/v1/session/sign-in",
+          "headers": {
+            "X-Correlation-Id": "cor-foundation-unavailable"
+          },
+          "body": {
+            "return_path": "/",
+            "audience": "staff"
+          }
+        },
+        "response": {
+          "status": 503,
+          "body": {
+            "detail": {
+              "type": "identity_provider_unavailable",
+              "message": "Identity provider is unavailable. Try again later.",
+              "correlation_id": "cor-foundation-unavailable"
+            }
+          }
+        },
+        "uiMessage": {
+          "title": "Connection issue",
+          "message": "Identity provider is unavailable. Try again later.",
+          "action": "Retry"
+        }
+      }
+    ]
+  },
+  "scenarioMappings": [
+    {
+      "facId": "FAC-001",
+      "scenario": "Health endpoint reports the API is ready for use",
+      "recordIds": [
+        "api-health-ok"
+      ]
+    },
+    {
+      "facId": "FAC-001",
+      "scenario": "Signed-in member lands in the Member app",
+      "recordIds": [
+        "persona-member-ash-rivera",
+        "workspace-member-app"
+      ]
+    },
+    {
+      "facId": "FAC-001",
+      "scenario": "Signed-in staff user lands in the Staff console",
+      "recordIds": [
+        "persona-staff-jordan-lee",
+        "workspace-staff-console"
+      ]
+    },
+    {
+      "facId": "FAC-001",
+      "scenario": "Signed-in manager lands in the Manager portal",
+      "recordIds": [
+        "persona-manager-morgan-chen",
+        "workspace-manager-portal"
+      ]
+    },
+    {
+      "facId": "FAC-002",
+      "scenario": "Sign in starts the configured identity flow",
+      "recordIds": [
+        "identity-adapter-synthetic-available"
+      ]
+    },
+    {
+      "facId": "FAC-002",
+      "scenario": "Identity provider unavailability can be retried",
+      "recordIds": [
+        "identity-adapter-unavailable"
+      ]
+    }
+  ]
+}
