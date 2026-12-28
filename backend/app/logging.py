@@ -3,13 +3,13 @@ from __future__ import annotations
 import json
 import logging
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, ClassVar
 
 
 class JsonFormatter(logging.Formatter):
     """Format application logs as machine-readable JSON."""
 
-    _reserved = {
+    _reserved: ClassVar[set[str]] = {
         "args",
         "asctime",
         "created",

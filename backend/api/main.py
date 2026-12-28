@@ -13,7 +13,9 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import Response
 
+from api.routes.identity import router as identity_router
 from app.config import Settings, get_settings
+from app.db.migrations.identity import run_identity_migrations
 from app.db.session import close_engine, verify_database_connectivity
 from app.logging import configure_structured_logging
 
@@ -94,6 +96,7 @@ def create_app() -> FastAPI:
     @app.on_event("startup")
     async def startup() -> None:
         verify_database_connectivity()
+        run_identity_migrations()
         logger.info(
             "api_started",
             extra={
@@ -162,6 +165,7 @@ def create_app() -> FastAPI:
     async def readiness() -> dict[str, str]:
         return {"status": "ok"}
 
+    app.include_router(identity_router)
     app.include_router(create_v1_router())
     return app
 

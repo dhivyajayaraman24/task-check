@@ -15,6 +15,17 @@ class Settings(BaseSettings):
     require_tls: bool = Field(default=False, alias="REQUIRE_TLS")
     restore_mode: bool = Field(default=False, alias="RESTORE_MODE")
     local_sqlite_path: Path = Field(default=Path("local-data/pulse_fit.sqlite3"))
+    identity_provider_enabled: bool = Field(default=False, alias="IDENTITY_PROVIDER_ENABLED")
+    identity_authority_url: str | None = Field(default=None, alias="IDENTITY_AUTHORITY_URL")
+    identity_client_id: str | None = Field(default=None, alias="IDENTITY_CLIENT_ID")
+    identity_client_secret: str | None = Field(default=None, alias="IDENTITY_CLIENT_SECRET")
+    identity_redirect_uri: str | None = Field(default=None, alias="IDENTITY_REDIRECT_URI")
+    session_cookie_name: str = Field(default="pulse_fit_session", alias="SESSION_COOKIE_NAME")
+    session_signing_key: str | None = Field(default=None, alias="SESSION_SIGNING_KEY")
+    trusted_identity_header: str = Field(
+        default="x-pulse-identity-subject",
+        alias="TRUSTED_IDENTITY_HEADER",
+    )
 
     model_config = SettingsConfigDict(
         env_file=".env",
